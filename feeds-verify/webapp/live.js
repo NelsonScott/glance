@@ -210,6 +210,14 @@
       `<div class="wk-side">${p.price_from != null ? `<span class="wk-price">$${esc(p.price_from)}+</span>` : ''}` +
       `${p.tag ? `<span class="wk-tag">${esc(p.tag)}</span>` : ''}</div></div>`).join('')
       : '<div class="wk-empty">No picks yet this week</div>';
+    // specials announced further out ("coming up"): one quiet row at the bottom, picks keep the rest
+    const ann = ((wk && wk.announced) || []).slice(0, 2);
+    const list = qs('#wk-list');
+    list.style.gridTemplateRows = ann.length ? `repeat(${Math.max(1, Math.ceil(picks.length / 2))}, minmax(0,1fr)) auto` : '';
+    list.insertAdjacentHTML('beforeend', ann.map(a =>
+      `<div class="wk soon"><div class="wk-when"><b>${esc(a.day)}</b><span>${esc(a.time)}</span></div>` +
+      `<div class="wk-body"><div class="wk-title">${esc(a.title)}</div><div class="wk-sub">${a.room ? `<b>${esc(a.room)}</b> · ` : ''}${esc(a.dates)}</div></div>` +
+      `<div class="wk-side"><span class="wk-tag">${esc(a.tag || 'tickets')}</span></div></div>`).join(''));
   }
 
   /* ---------- fetch loop ---------- */

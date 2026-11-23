@@ -747,7 +747,8 @@ def cams(now=None):
 
 # ------------------------------------------------------ this week for you
 # picks.json is written by a separate job (it is personal and git-ignored). Shape:
-# {"picks": [{"title", "when_iso", "venue", "why", "price_from", "tag", "category", "score"}]}
+# {"picks": [{"title", "when_iso", "venue", "why", "price_from", "tag", "category", "score"}],
+#  "announced": [{"title", "dates_iso": [...], "venue", "room", "url", "all_day"?}]}   (optional: specials announced ahead)
 PICKS_FILE = os.environ.get("PICKS_FILE") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "picks.json")
 def picks(n=6):
     """The n best-scored things in the next 7 days that have not started. Score decides what
@@ -756,7 +757,7 @@ def picks(n=6):
         with open(PICKS_FILE) as f:
             data = json.load(f)
     except Exception:
-        return {"picks": [], "updated": _now()}
+        return {"picks": [], "announced": [], "updated": _now()}
     now = dt.datetime.now(TZ)
     live = []
     for p in data.get("picks", []):
@@ -777,7 +778,37 @@ def picks(n=6):
                     "price_from": p.get("price_from"), "tag": p.get("tag"), "category": p.get("category"),
                     # stands out on the tile: a top score, or about to be gone
                     "hot": (p.get("score") or 0) >= 90 or (p.get("tag") or "").startswith(("closes", "last"))})
-    return {"picks": out, "generated": data.get("generated"), "updated": _now()}
+    return {"picks": out, "announced": _announced(data.get("announced"), now),
+            "generated": data.get("generated"), "updated": _now()}
+
+_WEEKDAYS = {"Mon": "Mondays", "Tue": "Tuesdays", "Wed": "Wednesdays", "Thu": "Thursdays",
+             "Fri": "Fridays", "Sat": "Saturdays", "Sun": "Sundays"}
+def _dates_label(ds):
+    """[Dec 6, Dec 13, Dec 20] -> "Sundays Dec 6, 13, 20"; mixed weekdays -> "Sun Dec 6, Wed Dec 9"."""
+    wd = [d.strftime("%a") for d in ds]
+    if len(ds) > 1 and len(set(wd)) == 1:
+        return _WEEKDAYS[wd[0]] + " " + ", ".join(
+            (d.strftime("%b ") if i == 0 or d.month != ds[i - 1].month else "") + str(d.day) for i, d in enumerate(ds))
+    return ", ".join(d.strftime("%a %b ") + str(d.day) for d in ds)
+
+def _announced(rows, now, n=2):
+    """Specials the Comedy Cellar homepage announced for comics on the list ("announced" in picks.json).
+       Only ones whose next date is more than 7 days out: inside 7 days the lineup pick takes over."""
+    out = []
+    for a in rows if isinstance(rows, list) else []:
+        try:
+            ds = sorted(dt.datetime.fromisoformat(x).astimezone(TZ) for x in a.get("dates_iso") or [])
+        except (ValueError, TypeError, AttributeError):
+            continue
+        ds = [d for d in ds if d > now]
+        if not ds or ds[0] <= now + dt.timedelta(days=7):
+            continue
+        out.append((ds, a))
+    out.sort(key=lambda x: x[0][0])
+    return [{"day": ds[0].strftime("%b").upper() + " " + str(ds[0].day),
+             "time": "" if a.get("all_day") else ds[0].strftime("%-I:%M") + ("a" if ds[0].hour < 12 else "p"),
+             "title": a.get("title", ""), "room": a.get("room") or a.get("venue") or "",
+             "dates": _dates_label(ds), "tag": "tickets"} for ds, a in out[:n]]
 
 if __name__ == "__main__":
     for fn in (citibike, airquality, knicks, events, l_alerts,
