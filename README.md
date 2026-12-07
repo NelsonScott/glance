@@ -4,6 +4,8 @@ A personal at-a-glance "life dashboard" for Williamsburg, Brooklyn — weather, 
 neighborhood, and personal info on one full-screen view. Runs as a Mac app and serves to
 any device on the LAN.
 
+The iPhone widgets that go with it: https://github.com/NelsonScott/glance-widgets
+
 ![status](https://img.shields.io/badge/status-live-brightgreen)
 
 ## Quick start
