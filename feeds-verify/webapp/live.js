@@ -134,11 +134,11 @@
     }
     qs('#nu-modes').innerHTML = modes.map(m => {
       const cls = m.color === 'green' ? 'ok' : m.color === 'yellow' ? 'warn' : 'late';
-      const icon = /train/i.test(m.mode) ? 'i-train' : /uber|car/i.test(m.mode) ? 'i-car' : 'i-bike';
+      const icon = /train/i.test(m.mode) ? 'i-train' : /uber|car/i.test(m.mode) ? 'i-car' : /walk/i.test(m.mode) ? 'i-walk' : 'i-bike';
       const name = m.mode.replace(/[^A-Za-z -]/g, '').trim();
       const lk = cls === 'ok' ? 'comfortable' : cls === 'warn' ? 'leave soon' : 'leave now';
       return `<div class="mode ${cls}">${svg(icon).replace('class="icon"', 'class="icon mi"')}` +
-        `<span class="mname">${name}</span><span class="mride">${m.mins} min ride</span>` +
+        `<span class="mname">${name}</span><span class="mride">${m.mins} min ${m.key === 'walk' ? 'walk' : 'ride'}</span>` +
         `<span class="mleave"><span class="lv">leave ${m.leave_by}</span><span class="lk">${lk}</span></span></div>`;
     }).join('');
   }

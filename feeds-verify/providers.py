@@ -518,6 +518,8 @@ def _osrm_min(profile, o, d):
 TRAVEL_MODES = [("transit", "train", "🚆 Train", 2), ("driving", "car", "🚗 Uber", 5),
                 ("bicycling", "bike", "🚲 e-bike", 0), ("walking", "walk", "🚶 Walk", 0)]
 
+WALK_MAX_MIN = 20   # Next Up shows Walk instead of Train at or under this
+
 def _clock(t): return t.astimezone(TZ).strftime("%-I:%M %p")
 
 def _transit_detail(leg):
@@ -621,7 +623,11 @@ def next_event():
            "modes": [], "updated": _now()}
     if not ev["location"]:
         return res
-    res["modes"] = travel(ev["location"], start, keys=("train", "car", "bike"))["modes"]  # the tile has three rows
+    # The tile has three rows. A short walk beats waiting for a train, so it takes the train's row
+    # (for a nearby place Google's "transit" answer is only a walk anyway).
+    modes = {m["key"]: m for m in travel(ev["location"], start, keys=("train", "car", "bike", "walk"))["modes"]}
+    first = modes.get("walk") if modes.get("walk", {}).get("mins", 99) <= WALK_MAX_MIN else modes.get("train")
+    res["modes"] = [m for m in (first, modes.get("car"), modes.get("bike")) if m]
     return res
 
 # ------------------------------------------------------- film review scores
