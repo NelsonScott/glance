@@ -536,7 +536,11 @@ _DMS = re.compile(r"""(\d+)\s*°\s*(\d+)\s*['′]\s*([\d.]+)\s*["″]?\s*([NSEW]
 def _clean_dest(dest):
     """A pin dropped in a calendar event arrives as 40°44'54.4"N 73°59'08.4"W, which the
        directions lookup cannot read. Turn that into plain 'lat,lon'."""
-    parts = _DMS.findall(dest or "")
+    # Booking sites write "80 Wythe Avenue, (Between N 12th St and N 11th St), Brooklyn": the
+    # cross streets send Google to W 12th St in Gravesend. Drop any (...) aside.
+    dest = re.sub(r"\s*\([^)]*\)", "", dest or "")
+    dest = re.sub(r"\s*,(\s*,)+", ",", dest).strip(" ,")
+    parts = _DMS.findall(dest)
     if len(parts) != 2:
         return dest
     vals = {}
