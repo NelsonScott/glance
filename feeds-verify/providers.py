@@ -820,6 +820,23 @@ def _announced(rows, now, n=2):
              "title": a.get("title", ""), "room": a.get("room") or a.get("venue") or "",
              "dates": _dates_label(ds), "tag": "tickets"} for ds, a in out[:n]]
 
+# ------------------------------------------------------ packages
+# Optional tile. A separate job writes one JSON file (path in PACKAGES_FILE, in the environment or local_config.py;
+# shape in packages.example.json). Not configured, missing or unreadable: no tile, the page stays as it is without it.
+PACKAGES_FILE = os.environ.get("PACKAGES_FILE") or getattr(_lc, "PACKAGES_FILE", None)
+def packages():
+    if not PACKAGES_FILE:
+        return None
+    try:
+        with open(os.path.expanduser(PACKAGES_FILE)) as f:
+            data = json.load(f)
+    except Exception:
+        return None
+    lists = ("waiting", "mail_room", "on_way", "late")
+    if not isinstance(data, dict) or data.get("v") != 1 or not all(isinstance(data.get(k), list) for k in lists):
+        return None
+    return {k: data.get(k) for k in (*lists, "desk", "mail", "updated")}
+
 if __name__ == "__main__":
     for fn in (citibike, airquality, knicks, events, l_alerts,
                sports, word_of_day, on_this_day, next_event):

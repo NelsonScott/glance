@@ -238,6 +238,8 @@ def nextevent(): return jsonify(_cached("nextevent", 180, providers.next_event))
 def cams():      return jsonify(_cached("cams", 900, providers.cams))   # which live cams are up right now
 @app.route("/picks")
 def picks():     return jsonify(_cached("picks", 60, providers.picks))
+@app.route("/packages")
+def packages():  return jsonify(_cached("packages", 30, providers.packages))   # null when there is no packages file
 @app.route("/upcoming")
 def upcoming():  # timed events starting in the next N hours (for a script that sends time-to-leave alerts)
     hours = max(1, min(24, request.args.get("hours", 4, type=int)))
@@ -272,7 +274,8 @@ def comedy():  # cache-only — the ~2min Playwright scrape runs in the warmer t
 def all_feeds():
     # only what the page draws; the other feeds keep their own endpoints
     tiles = {"weather": weather, "ltrain": ltrain, "ferry": ferry, "nitehawk": nitehawk,
-             "citibike": citibike, "nextevent": nextevent, "comedy": comedy, "picks": picks}
+             "citibike": citibike, "nextevent": nextevent, "comedy": comedy, "picks": picks,
+             "packages": packages}
     out = {}
     with app.test_request_context():
         for key, fn in tiles.items():

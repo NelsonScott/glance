@@ -5,3 +5,5 @@ PREFERRED_STATION = "Some Station Name"  # pinned first in the Citi Bike list, o
 # NEXT_EVENT_GCAL_IDS = ["primary", "<id>@import.calendar.google.com"]
 # When reading calendars through Home Assistant instead, limit to these entity ids (default all):
 # NEXT_EVENT_CALENDARS = {"calendar.personal"}
+# Packages tile: path of the JSON file a separate job writes (shape in packages.example.json). Leave out for no tile:
+# PACKAGES_FILE = "~/.local/state/package-watch/packages.json"

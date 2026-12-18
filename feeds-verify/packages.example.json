@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "updated": "2026-01-15T10:00:00-05:00",
+  "desk": {"ok": true, "checked": "2026-01-15T10:00:00-05:00"},
+  "mail": {"ok": true, "checked": "2026-01-15T10:00:00-05:00"},
+  "waiting":   [{"id": "a", "name": "Cat litter", "store": "Amazon", "carrier": "Amazon", "since": "2026-01-14T16:16:00-05:00"}],
+  "mail_room": [{"id": "b", "name": "Desk lamp", "store": "Amazon", "carrier": "Amazon", "delivered": "2026-01-15T09:40:00-05:00"}],
+  "on_way":    [{"id": "c", "name": null, "store": "Some Shop", "carrier": "USPS", "shipped": "2026-01-13T09:00:00-05:00", "due": null}],
+  "late":      [{"id": "d", "name": "Screw kit", "store": "Amazon", "carrier": "Amazon", "shipped": "2026-01-06T14:00:00-05:00", "due": "2026-01-08T23:59:00-05:00", "days_late": 7}]
+}

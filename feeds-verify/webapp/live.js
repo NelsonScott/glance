@@ -201,7 +201,9 @@
   const CAT = { game: '--c-blue', comedy: '--c-yellow', music: '--c-pink', theatre: '--c-violet', film: '--c-indigo', seasonal: '--c-green' };
   const STICKER = { game: '🏀', music: '🪩', comedy: '🎤', theatre: '🎭', film: '🎬', seasonal: '⛸️' };
   function renderWeek(wk) {
-    const picks = (wk && wk.picks) || [];
+    const oneCol = grid.classList.contains('has-pk');       // beside the packages tile: one column, five rows in all
+    const soon = ((wk && wk.announced) || []).slice(0, 2);
+    const picks = ((wk && wk.picks) || []).slice(0, oneCol ? 5 - soon.length : undefined);
     qs('#wk-list').innerHTML = picks.length ? picks.map(p =>
       `<div class="wk${p.hot ? ' hot' : ''}" style="--cat:var(${CAT[p.category] || '--c-amber'})">` +
       (p.hot ? `<span class="wk-sticker" aria-hidden="true">${STICKER[p.category] || '⭐'}</span>` : '') +
@@ -211,13 +213,92 @@
       `${p.tag ? `<span class="wk-tag">${esc(p.tag)}</span>` : ''}</div></div>`).join('')
       : '<div class="wk-empty">No picks yet this week</div>';
     // specials announced further out ("coming up"): one quiet row at the bottom, picks keep the rest
-    const ann = ((wk && wk.announced) || []).slice(0, 2);
+    const ann = soon;
     const list = qs('#wk-list');
-    list.style.gridTemplateRows = ann.length ? `repeat(${Math.max(1, Math.ceil(picks.length / 2))}, minmax(0,1fr)) auto` : '';
+    list.style.gridTemplateRows = ann.length && !oneCol ? `repeat(${Math.max(1, Math.ceil(picks.length / 2))}, minmax(0,1fr)) auto` : '';
     list.insertAdjacentHTML('beforeend', ann.map(a =>
       `<div class="wk soon"><div class="wk-when"><b>${esc(a.day)}</b><span>${esc(a.time)}</span></div>` +
       `<div class="wk-body"><div class="wk-title">${esc(a.title)}</div><div class="wk-sub">${a.room ? `<b>${esc(a.room)}</b> · ` : ''}${esc(a.dates)}</div></div>` +
       `<div class="wk-side"><span class="wk-tag">${esc(a.tag || 'tickets')}</span></div></div>`).join(''));
+  }
+
+  /* ---------- packages (optional tile, see /packages) ---------- */
+  const STALE_MIN = 90;      // the writer runs at least hourly; older than this is not "now"
+  const pkCheck = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#5BE39C"/><path d="M6.5 12.5l3.8 3.7 7.2-7.6" fill="none" stroke="#06301A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const dayGap = (d) => Math.round((new Date(d).setHours(12, 0, 0, 0) - new Date().setHours(12, 0, 0, 0)) / 864e5);
+  const pkDate = (d) => new Date(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+  const pkTime = (d) => {    // 4:16 PM · Thu 4:16 PM · Sun Dec 6
+    const t = new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), g = dayGap(d);
+    return g === 0 ? t : g > -7 ? `${new Date(d).toLocaleDateString('en-US', { weekday: 'short' })} ${t}` : pkDate(d); };
+  const pkAge = (d) => { const m = Math.max(1, Math.round((Date.now() - new Date(d)) / 6e4));
+    return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+  const pkName = (p) => p.name || `${p.store || p.carrier || ''} package`.trim().replace(/^p/, 'P');
+  const pkNum = (n) => `<div class="pk-n${n > 9 ? ' d2' : ''}">${n > 99 ? '99' : n}</div>`;
+  const pkDue = (p) => { if (!p.due) return p.shipped ? `sent ${pkDate(p.shipped)}` : ''; const g = dayGap(p.due);
+    return g === 0 ? 'due today' : g === 1 ? 'due tomorrow' : `due ${pkDate(p.due)}`; };
+  function pkNames(list) {   // unnamed ones are counted together: "2 Amazon packages"
+    const seen = new Map();
+    list.forEach(p => { const k = pkName(p); seen.set(k, (seen.get(k) || 0) + 1); });
+    return [...seen].map(([k, n]) => ({ n, t: n === 1 ? k : seen.size === 1 && k.endsWith('ackage') ? `${k}s` : k.endsWith('ackage') ? `${n} ${k}s` : `${k} ×${n}` }));
+  }
+  function renderPackages(pk) {
+    const on = !!(pk && Array.isArray(pk.waiting));
+    if (on) pkDraw(pk);
+    if (on && !qs('#pk-fonts')) document.head.insertAdjacentHTML('beforeend', '<link id="pk-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap">');
+    grid.classList.toggle('has-pk', on);
+  }
+  function pkDraw(pk) {
+    const { waiting, mail_room: room, late } = pk;
+    const stale = (s) => !s || !s.ok || !s.checked || Date.now() - new Date(s.checked) > STALE_MIN * 6e4;
+    const deskOld = stale(pk.desk), seen = pk.desk && pk.desk.checked;
+    const way = [...pk.on_way].sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));     // next to arrive first
+    const worst = [...late].sort((a, b) => b.days_late - a.days_late);
+    const cells = way.length + late.length;
+    const hm = seen ? pkTime(seen).replace(/ ([AP])M$/, (_, c) => c.toLowerCase()) : '';
+    const out = [`<div class="head"><span class="dot"></span><span class="lbl">Packages</span><span class="sub${deskOld ? ' old' : ''}">` +
+      `${!deskOld ? `front desk list · ${hm}` : seen ? `desk not reachable · list from ${pkAge(seen)}` : 'desk not reachable'}</span></div>`];
+
+    if (waiting.length) {
+      const names = pkNames(waiting), first = names[0].t, n = waiting.length, rest = names.slice(1), p = waiting[0];
+      const size = first.length > 26 ? ' l' : first.length > 14 ? ' m' : '';
+      const from = p.name && (p.store || p.carrier);
+      const sub = n === 1 ? `${from ? `${esc(from)} · here` : 'Here'} since ${pkTime(p.since)}`
+        : `${rest.length ? `<span class="pk-two">+ ${esc(rest.slice(0, 2).map(x => x.t).join(', '))}${rest.length > 2 ? ` and ${rest.slice(2).reduce((a, x) => a + x.n, 0)} more` : ''}</span>` : ''}Oldest here since ${pkTime(p.since)}`;
+      out.push(`<div class="pk pk-desk${!room.length ? ' tall' : stale(pk.mail) ? ' tight' : ''}">${pkNum(n)}<div class="pk-txt"><div class="pk-lbl">At the front desk · collect</div>` +
+        `<div class="pk-name pk-two${size}">${esc(first)}</div><div class="pk-sub${rest.length || sub.length > 45 ? ' long' : ''}">${sub}</div></div></div>`);
+    } else if (deskOld) {    // an old or missing list never reads as "nothing there"
+      out.push(`<div class="pk pk-down${room.length || cells ? '' : ' all'}">Front desk not reachable<small>${seen ? `Nothing was waiting ${pkAge(seen)}` : 'No list yet'}</small></div>`);
+    } else if (!room.length && !cells) {
+      out.push(`<div class="pk pk-ok all">${pkCheck(72)}Nothing at the front desk<small>No packages on the way</small></div>`);
+    } else out.push(`<div class="pk pk-ok">${pkCheck(28)}Nothing at the front desk</div>`);
+
+    if (room.length) {
+      const big = !waiting.length, t = room.map(p => p.delivered).filter(Boolean).sort((a, b) => new Date(a) - new Date(b)).map(pkTime);
+      const last = t[t.length - 1];
+      out.push(`<div class="pk pk-room${big ? ' tall' : ''}">${pkNum(room.length)}<div class="pk-txt"><div class="pk-lbl">Mail room · desk hasn't logged ${room.length > 1 ? 'them' : 'it'}</div>` +
+        `<div class="pk-name ${big ? 'pk-two' : 'pk-one'}">${esc(pkNames(room).map(x => x.t).join(' · '))}</div>` +
+        `${t.length ? `<div class="pk-sub">Delivered ${t[0] === last ? last : `${t[0]} to ${last}`}</div>` : ''}</div></div>`);
+    }
+
+    if (cells) {
+      const tall = !waiting.length && !room.length, days = (n) => `${n} day${n === 1 ? '' : 's'}`;
+      const cell = (cls, lbl, name, sub) => `<div class="pk pk-cell${cls}"><div class="pk-lbl">${lbl}</div><div class="pk-name pk-two">${esc(name)}</div><div class="pk-sub pk-one">${esc(sub)}</div></div>`;
+      const lateOne = (p) => cell(' late', `Late · ${days(p.days_late)}`, pkName(p), `Was due ${pkDate(p.due)}`);
+      let h;
+      if (cells <= 3) {
+        h = way.map(p => cell('', 'On the way', pkName(p), [p.carrier || p.store, pkDue(p)].filter(Boolean).join(' · '))).join('') + worst.map(lateOne).join('');
+      } else {               // more than fit: the count and the most urgent
+        const fit = tall ? 5 : 3, show = way.slice(0, way.length > fit ? fit - 1 : fit);
+        h = way.length ? `<div class="pk pk-cell sum">${pkNum(way.length)}<div class="pk-txt"><div class="pk-lbl">On the way</div>` +
+          show.map(p => `<div class="pk-item"><span class="pk-one">${esc(pkName(p))}</span><small>${esc(pkDue(p))}</small></div>`).join('') +
+          `${way.length > show.length ? `<div class="pk-item">+ ${way.length - show.length} more</div>` : ''}</div></div>` : '';
+        if (worst.length === 1) h += lateOne(worst[0]);
+        else if (worst.length) h += cell(' late', `${worst.length} late`, pkName(worst[0]), `${days(worst[0].days_late)} · + ${worst.length - 1} more`);
+      }
+      out.push(`<div class="pk-cells${tall ? ' tall' : ''}">${h}</div>`);
+    }
+    if (stale(pk.mail)) out.push(`<div class="pk-note">Order emails ${pk.mail && pk.mail.checked ? `last read ${pkAge(pk.mail.checked)}` : 'not read yet'}</div>`);
+    qs('#pack').innerHTML = out.join('');
   }
 
   /* ---------- fetch loop ---------- */
@@ -234,6 +315,7 @@
       safe(renderBike, d.citibike);
       safe(renderNitehawk, d.nitehawk);
       safe(renderComedy, d.comedy);
+      safe(renderPackages, d.packages);     // before the week list: it decides that list's layout
       safe(renderWeek, d.picks);
     } catch (e) { console.warn('refresh failed', e); }
   }

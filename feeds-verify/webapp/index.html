@@ -37,6 +37,8 @@
     --st-warn: oklch(0.85 0.14 92);
     --st-late: oklch(0.70 0.20 25);
 
+    --pk-accent:#FF5A3D; --pk-accent-ink:#2A0B04;   /* packages tile: the "collect this" colour and the text on it */
+
     --glow: 1;            /* multiplied by tweaks */
     --radius: 26px;
 
@@ -427,6 +429,87 @@
 
   /* ============ TWEAKS MOUNT ============ */
   #tweaks-root{ position:fixed; z-index:50; }
+
+  /* ============ PACKAGES (optional tile; only with .has-pk on the grid) ============ */
+  .pack{ display:none; }
+  .grid.has-pk{ grid-template-areas:
+      "cam cam cam cam next next next next wthr wthr wthr wthr"
+      "cam cam cam cam next next next next wthr wthr wthr wthr"
+      "cam cam cam cam ltrn ltrn ltrn ltrn ferr ferr ferr ferr"
+      "pack pack pack pack week week week week bike bike bike bike"
+      "pack pack pack pack week week week week nite nite nite nite"
+      "pack pack pack pack week week week week cmdy cmdy cmdy cmdy"; }
+  .has-pk .pack{ grid-area:pack; display:flex; gap:10px; padding:16px 18px 18px; background:#14162B; border-color:rgba(255,255,255,0.10); color:#fff; }
+  .pack::before{ display:none; }
+  .pack .head{ margin:0; height:22px; } .pack .head .lbl{ color:#A9B0C7; letter-spacing:0.25em; font-weight:500; }
+  .pack .head .sub{ color:#8F96AE; } .pack .head .sub.old{ color:#FFC27A; }
+  .pack .dot{ width:8px; height:8px; background:var(--pk-accent); box-shadow:none; }
+  .pk{ min-width:0; min-height:0; overflow:hidden; border-radius:14px; }
+  .pk-lbl{ font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:600; letter-spacing:0.14em; line-height:16px; text-transform:uppercase; }
+  .pk-n{ flex:none; font-family:'Sora','Manrope',sans-serif; font-weight:700; letter-spacing:-0.03em; }
+  .pk-txt{ flex:1; min-width:0; }
+  .pk-one{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pk-two{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; }
+  .pk-sub{ color:#A3ABC4; }
+  /* at the front desk: the one solid block */
+  .pk-desk{ flex:1; border-radius:16px; background:var(--pk-accent); color:var(--pk-accent-ink); display:flex; align-items:center; gap:20px; padding:0 20px 0 22px; }
+  .pk-desk .pk-n{ min-width:108px; font-size:176px; line-height:154px; }
+  .pk-desk .pk-n.d2{ font-size:116px; line-height:110px; }
+  .pk-desk.tight .pk-n{ font-size:150px; line-height:130px; } .pk-desk.tight .pk-n.d2{ font-size:104px; line-height:100px; }
+  .pk-desk.tall .pk-n{ min-width:132px; font-size:220px; line-height:200px; }
+  .pk-desk.tall .pk-n.d2{ font-size:150px; line-height:140px; }
+  .pk-desk .pk-lbl{ font-size:12.5px; font-weight:700; }
+  .pk-desk .pk-name{ font-family:'Sora','Manrope',sans-serif; font-size:42px; font-weight:600; line-height:50px; margin-top:6px; }
+  .pk-desk .pk-name.m{ font-size:30px; line-height:36px; } .pk-desk .pk-name.l{ font-size:23px; line-height:29px; }
+  .pk-desk .pk-sub{ color:inherit; font-size:18px; font-weight:700; line-height:24px; margin-top:4px; }
+  .pk-desk .pk-sub.long{ font-size:16px; line-height:21px; }
+  /* nobody waiting, or no way to know */
+  .pk-ok{ flex:none; height:60px; display:flex; align-items:center; gap:14px; padding:0 18px; font-size:20px; font-weight:700;
+    background:rgba(91,227,156,0.10); border:1px solid rgba(91,227,156,0.38); }
+  .pk-ok.all{ flex:1; height:auto; flex-direction:column; justify-content:center; gap:16px; font-family:'Sora','Manrope',sans-serif; font-size:30px; font-weight:600; }
+  .pk-ok.all small{ font-family:'Manrope',sans-serif; font-size:17px; font-weight:500; color:#A3ABC4; margin-top:-8px; }
+  .pk-down{ flex:none; padding:11px 18px; font-size:20px; font-weight:700; line-height:26px; background:rgba(255,194,122,0.08); border:1px solid rgba(255,194,122,0.45); }
+  .pk-down small{ display:block; font-size:14px; font-weight:500; line-height:19px; color:#FFC27A; }
+  .pk-down.all{ flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:26px; line-height:36px; }
+  .pk-down.all small{ font-size:17px; line-height:24px; }
+  .pk-note{ flex:none; color:#FFC27A; font-size:13px; font-weight:600; line-height:16px; }
+  /* delivered, not logged yet */
+  .pk-room{ flex:none; height:96px; display:flex; align-items:center; gap:18px; padding:0 18px; background:rgba(167,139,255,0.10); border:1.5px dashed #A78BFF; }
+  .pk-room .pk-n, .pk-room .pk-lbl{ color:#BBA6FF; }
+  .pk-room .pk-n{ min-width:44px; text-align:center; font-size:66px; line-height:66px; }
+  .pk-room .pk-n.d2{ font-size:54px; }
+  .pk-room .pk-name{ font-size:18px; font-weight:700; line-height:24px; margin-top:4px; }
+  .pk-room .pk-sub{ font-size:14px; line-height:19px; }
+  .pk-room.tall{ flex:1; height:auto; gap:24px; padding:0 24px; }
+  .pk-room.tall .pk-n{ font-size:170px; line-height:150px; } .pk-room.tall .pk-n.d2{ font-size:116px; line-height:110px; }
+  .pk-room.tall .pk-name{ font-size:24px; line-height:31px; margin-top:8px; } .pk-room.tall .pk-sub{ font-size:17px; line-height:24px; margin-top:6px; }
+  /* on the way, late */
+  .pk-cells{ flex:none; height:120px; display:flex; gap:10px; }
+  .pk-cell{ flex:1 1 0; padding:12px 14px; display:flex; flex-direction:column; background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.09); }
+  .pk-cell .pk-lbl{ color:#7DB4FF; }
+  .pk-cell .pk-name{ font-size:17px; font-weight:700; line-height:21px; margin-top:7px; }
+  .pk-cell .pk-sub{ font-size:13.5px; line-height:17px; margin-top:auto; }
+  .pk-cell.late{ border-color:rgba(255,138,122,0.45); } .pk-cell.late .pk-lbl{ color:#FF8A7A; }
+  .pk-cell.sum{ flex-grow:2.1; flex-direction:row; align-items:center; gap:18px; padding:0 16px 0 18px; }
+  .pk-cell.sum .pk-n{ font-size:66px; line-height:66px; color:#7DB4FF; min-width:44px; text-align:center; } .pk-cell.sum .pk-n.d2{ font-size:54px; }
+  .pk-item{ display:flex; align-items:baseline; gap:10px; font-size:15.5px; font-weight:700; line-height:22px; }
+  .pk-item span{ min-width:0; } .pk-item small{ flex:none; margin-left:auto; font-size:13px; font-weight:500; color:#A3ABC4; }
+  .pk-cells.tall{ flex:1; height:auto; }
+  .pk-cells.tall .pk-cell:not(.sum){ padding:18px; }
+  .pk-cells.tall .pk-cell:not(.sum) .pk-name{ font-size:23px; line-height:29px; margin-top:12px; -webkit-line-clamp:5; }
+  .pk-cells.tall .pk-cell:not(.sum) .pk-sub{ font-size:13.5px; }
+  .pk-cells.tall .sum .pk-n{ font-size:140px; line-height:130px; } .pk-cells.tall .sum .pk-n.d2{ font-size:96px; }
+  .pk-cells.tall .sum .pk-item{ display:block; font-size:17px; margin-top:9px; } .pk-cells.tall .sum .pk-item span, .pk-cells.tall .sum .pk-item small{ display:block; } .pk-cells.tall .sum .pk-item small{ font-size:14px; line-height:18px; }
+  /* the week list beside it: one column of five plain rows */
+  .has-pk .week{ padding:4px 24px; background:#14162B; }
+  .has-pk .wk-list{ grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(0,1fr); gap:0; }
+  .has-pk .wk, .has-pk .wk.soon{ padding:0; gap:0; background:none; border:0; border-radius:0; box-shadow:none; border-top:1px solid rgba(255,255,255,0.08); }
+  .has-pk .wk:first-child{ border-top-color:transparent; }
+  .has-pk .wk-when{ width:96px; } .has-pk .wk-when b{ font-size:12px; letter-spacing:0.16em; font-weight:600; } .has-pk .wk-when span{ display:block; margin-top:4px; font-weight:400; }
+  .has-pk .wk-title{ font-family:'Sora','Manrope',sans-serif; font-size:20px; font-weight:600; line-height:26px; -webkit-line-clamp:1; }
+  .has-pk .wk-sub{ font-size:14.5px; line-height:20px; margin-top:2px; }
+  .has-pk .wk-side{ margin-left:12px; }
+  .has-pk .wk-sticker{ position:static; order:3; margin-left:12px; font-size:26px; }
 </style>
 </head>
 <body>
@@ -617,6 +700,9 @@
     <section class="tile week" style="--i:6">
       <div class="wk-list" id="wk-list"></div>
     </section>
+
+    <!-- PACKAGES: stays hidden until the feed has a packages file -->
+    <section class="tile pack" id="pack" style="--i:6"></section>
 
   </main>
 </div>
