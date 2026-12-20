@@ -52,7 +52,7 @@ feed_server.py ──/all──► live.js ──renders──► tiles
 | `feeds-verify/providers.py`   | Citi Bike · AQI · Knicks · NY sports · word · history · events · next-event/commute |
 | `/upcoming` · `/travel`       | calendar for the next hours and travel time per mode (`/travel?dest=&arrive=ISO[&origin=lat,lon]`); meant for a script that sends "time to leave" alerts |
 | `/picks`                      | "This week for you": the best-scored upcoming items from `feeds-verify/picks.json`, a git-ignored file written by a separate job (shape in `providers.py`) |
-| `/packages`                   | optional packages tile: what waits at the front desk, was delivered but not logged, is on the way or late. Reads the JSON file named by `PACKAGES_FILE` (environment or `local_config.py`, shape in `packages.example.json`), written by a separate job. Not set, missing or unreadable: the page is as it was without the tile. Accent colour: `--pk-accent` in `webapp/index.html` |
+| `/packages`                   | optional packages tile: what waits at the front desk, was delivered but not logged, is in your own mailbox (optional list), is on the way or late. Reads the JSON file named by `PACKAGES_FILE` (environment or `local_config.py`, shape in `packages.example.json`), written by a separate job. Not set, missing or unreadable: the page is as it was without the tile. Accent colour: `--pk-accent` in `webapp/index.html` |
 | `/cams`                       | which of the configured YouTube live cams are live right now; the page rotates through only those |
 | `feeds-verify/nitehawk.py` · `comedy.py` | Playwright/HTTP scrapers for showtimes |
 | `feeds-verify/webapp/`        | the dashboard UI (`index.html`, `live.js`) |

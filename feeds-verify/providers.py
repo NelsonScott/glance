@@ -835,7 +835,8 @@ def packages():
     lists = ("waiting", "mail_room", "on_way", "late")
     if not isinstance(data, dict) or data.get("v") != 1 or not all(isinstance(data.get(k), list) for k in lists):
         return None
-    return {k: data.get(k) for k in (*lists, "desk", "mail", "updated")}
+    box = data.get("mailbox")      # optional: what the carrier put in your own mailbox
+    return {**{k: data.get(k) for k in (*lists, "desk", "mail", "updated")}, "mailbox": box if isinstance(box, list) else []}
 
 if __name__ == "__main__":
     for fn in (citibike, airquality, knicks, events, l_alerts,

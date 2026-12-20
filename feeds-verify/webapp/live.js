@@ -253,7 +253,8 @@
     const deskOld = stale(pk.desk), seen = pk.desk && pk.desk.checked;
     const way = [...pk.on_way].sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));     // next to arrive first
     const worst = [...late].sort((a, b) => b.days_late - a.days_late);
-    const cells = way.length + late.length;
+    const box = pk.mailbox || [];      // the carrier put it in your own mailbox: the desk never sees it
+    const cells = box.length + way.length + late.length;
     const hm = seen ? pkTime(seen).replace(/ ([AP])M$/, (_, c) => c.toLowerCase()) : '';
     const out = [`<div class="head"><span class="dot"></span><span class="lbl">Packages</span><span class="sub${deskOld ? ' old' : ''}">` +
       `${!deskOld ? `front desk list · ${hm}` : seen ? `desk not reachable · list from ${pkAge(seen)}` : 'desk not reachable'}</span></div>`];
@@ -284,14 +285,15 @@
       const tall = !waiting.length && !room.length, days = (n) => `${n} day${n === 1 ? '' : 's'}`;
       const cell = (cls, lbl, name, sub) => `<div class="pk pk-cell${cls}"><div class="pk-lbl">${lbl}</div><div class="pk-name pk-two">${esc(name)}</div><div class="pk-sub pk-one">${esc(sub)}</div></div>`;
       const lateOne = (p) => cell(' late', `Late · ${days(p.days_late)}`, pkName(p), `Was due ${pkDate(p.due)}`);
+      const boxCell = (p, more) => cell(' box', 'In your mailbox', pkName(p), more ? `+ ${more} more` : [p.carrier || p.store, p.delivered && pkTime(p.delivered)].filter(Boolean).join(' · '));
       let h;
       if (cells <= 3) {
-        h = way.map(p => cell('', 'On the way', pkName(p), [p.carrier || p.store, pkDue(p)].filter(Boolean).join(' · '))).join('') + worst.map(lateOne).join('');
+        h = box.map(p => boxCell(p)).join('') + way.map(p => cell('', 'On the way', pkName(p), [p.carrier || p.store, pkDue(p)].filter(Boolean).join(' · '))).join('') + worst.map(lateOne).join('');
       } else {               // more than fit: the count and the most urgent
         const fit = tall ? 5 : 3, show = way.slice(0, way.length > fit ? fit - 1 : fit);
-        h = way.length ? `<div class="pk pk-cell sum">${pkNum(way.length)}<div class="pk-txt"><div class="pk-lbl">On the way</div>` +
+        h = (box.length ? boxCell(box[0], box.length - 1) : '') + (way.length ? `<div class="pk pk-cell sum">${pkNum(way.length)}<div class="pk-txt"><div class="pk-lbl">On the way</div>` +
           show.map(p => `<div class="pk-item"><span class="pk-one">${esc(pkName(p))}</span><small>${esc(pkDue(p))}</small></div>`).join('') +
-          `${way.length > show.length ? `<div class="pk-item">+ ${way.length - show.length} more</div>` : ''}</div></div>` : '';
+          `${way.length > show.length ? `<div class="pk-item">+ ${way.length - show.length} more</div>` : ''}</div></div>` : '');
         if (worst.length === 1) h += lateOne(worst[0]);
         else if (worst.length) h += cell(' late', `${worst.length} late`, pkName(worst[0]), `${days(worst[0].days_late)} · + ${worst.length - 1} more`);
       }
