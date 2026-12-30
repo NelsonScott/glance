@@ -1,7 +1,8 @@
 /* The river window: the page. Fetches /all once a minute, keeps the last good data, and writes each block only when its text changed.
    Test hooks, all off unless given in the address:
      ?take=1|2|3   ?data=<fixture name>   ?now=<ISO time>   ?sky=<clear-day|clear-night|overcast|rain|snow|fog|dawn|dusk>
-     ?dep=one|split   ?ff=<n> (time runs n times faster, to watch a day or count refreshes)   ?cam=off   ?camstill=<image url>   ?noshift */
+     ?dep=one|split   ?ff=<n> (time runs n times faster, to watch a day or count refreshes)   ?cam=off   ?camstill=<image url>   ?noshift
+   ?kiosk=1 is not a test hook: the launcher adds it, and Esc then closes the window. */
 (() => {
   const W = RiverWords, S = RiverScene, Q = new URLSearchParams(location.search);
   const CFG = Object.assign({ take: 1, departures: 'one', goMinutes: 120, nearMinutes: 30, dimFrom: 1, dimTo: 5, dimDepth: 0.5,
@@ -293,6 +294,10 @@
     const tags = await Promise.all(['river.html', 'river/river.js', 'river/river.css', 'river/scene.js', 'river/words.js', 'river/config.js'].map(async (u) => {
       const r = await fetch(u, { method: 'HEAD', cache: 'no-store' }); return r.headers.get('etag') || r.headers.get('last-modified') || ''; }));
     const t = tags.join('|'); if (etag && t !== etag && !/^\|*$/.test(t)) location.reload(); etag = t; } catch (e) { /* server away: stay */ } }, 5 * 60000);
+
+  /* Esc closes the window, only when a launcher opened it (?kiosk=1), as on today's dashboard (live.js). Kiosk Chrome ignores
+     Esc itself; window.close() is allowed because that window has a single history entry. A normal tab is left alone. */
+  if (Q.has('kiosk')) addEventListener('keydown', (e) => { if (e.key === 'Escape') window.close(); });
 
   window.RIVER = { now, D, render, state: () => ({ take: TAKE, lastOk, cams: camList.length, cam: camShown, sky: skyKey }) };
 })();

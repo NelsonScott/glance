@@ -102,7 +102,7 @@ camera hung in it as the moon or the sun. The dashboard at `/` is untouched.
 | `feeds-verify/webapp/river.html` | the page shell |
 | `feeds-verify/webapp/river/config.js` | settings: which take, one departures block or ferries on the water, dim hours, cameras to skip at night |
 | `feeds-verify/webapp/river/words.js` | what the screen says, as pure functions (time until, short address, pick-up count, flags, which L alert counts) |
-| `feeds-verify/webapp/river/words.test.js` | their tests: `node --test feeds-verify/webapp/river/` |
+| `feeds-verify/webapp/river/words.test.js` | their tests: `node --test feeds-verify/webapp/river/words.test.js` |
 | `feeds-verify/webapp/river/scene.js` | the picture: sky, far shore, water, boats, snow and rain |
 | `feeds-verify/webapp/river/river.js` · `river.css` | fetch loop, blocks, layout; three takes of the look |
 | `feeds-verify/webapp/river/fixtures/` | invented data for every state of the page |
