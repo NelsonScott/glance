@@ -74,6 +74,7 @@ feed_server.py ──/all──► live.js ──renders──► tiles
 | `feeds-verify/nitehawk.py` · `comedy.py` | Playwright/HTTP scrapers for showtimes |
 | `feeds-verify/webapp/`        | the dashboard UI (`index.html`, `live.js`) |
 | `feeds-verify/verify_feeds.py` | one-off feed test helper |
+| `feeds-verify/test_cams.py` | which cameras `/cams` hands out, no network: `feeds-verify/.venv/bin/python -m unittest feeds-verify/test_cams.py` |
 | `feeds-verify/shoot_ha.py`     | vestigial — screenshot helper for the old HA Lovelace "Glance" dashboard, which this app replaced; not part of the active pipeline |
 | `electron/`                   | Electron app + `Glance.command` launcher; packaged into `dist/` |
 | `feeds-verify/requirements-lite.txt` | Python deps of the service (setup: "Python environment" above) |

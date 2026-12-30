@@ -719,6 +719,18 @@ def _cam_live(vid):
         return None                      # consent wall or layout change: unknown, not dead
     return '"isLiveNow":true' in html and '"playableInEmbed":false' not in html
 
+CAM_BLANK_BYTES = 5000
+def _cam_blank(vid):
+    """True when YouTube's still of the live stream is an almost empty picture: a black night is under 2 KB as a
+       480x360 JPEG, a real picture 20 to 30 KB (measured Dec 30 2026). None when the still could not be read."""
+    try:
+        r = requests.get(f"https://i.ytimg.com/vi/{vid}/hqdefault_live.jpg", timeout=8, headers=UA)
+    except Exception:
+        return None
+    if r.status_code != 200 or not r.content.startswith(b"\xff\xd8"):
+        return None                      # no live still (a recorded loop has none): unknown, not blank
+    return len(r.content) < CAM_BLANK_BYTES
+
 def _cam_in_hours(cam, now=None):
     if not cam.get("hours"):
         return True
@@ -728,14 +740,16 @@ def _cam_in_hours(cam, now=None):
 
 def cams(now=None):
     """Up to NATURE_SLOTS nature cams worth watching at this hour, then the city cams;
-       only streams that are live. The starting nature cam moves on each day for variety."""
+       only streams that are live and show something. The starting nature cam moves on each day for variety.
+       A nature cam outside its hours is never shown, and neither is a live one whose picture is almost empty
+       (Kamikochi at 2 AM was a black circle on the screen, Dec 30 2026): fewer cameras beat a black one."""
     now = now or dt.datetime.now(dt.timezone.utc)
     nature = [c for c in CAMS if not c.get("city")]
     k = now.astimezone(TZ).timetuple().tm_yday % len(nature)
     nature = nature[k:] + nature[:k]
     good = [c for c in nature if _cam_in_hours(c, now) and not c.get("filler")]
-    ordered = good + [c for c in nature if c.get("filler")] + [c for c in nature if c not in good and not c.get("filler")]
-    picked, down, unknown = [], [], 0
+    ordered = good + [c for c in nature if c.get("filler")]
+    picked, down, dark, unknown = [], [], [], 0
     def take(pool, limit):
         nonlocal unknown
         got = []
@@ -746,6 +760,9 @@ def cams(now=None):
             if ok is None:
                 unknown += 1
             if ok or ok is None:          # could not check: assume it is up rather than blank the tile
+                if not c.get("filler") and _cam_blank(c["id"]):
+                    dark.append(c["label"])
+                    continue
                 got.append(c)
             else:
                 down.append(c["label"])
@@ -753,7 +770,7 @@ def cams(now=None):
     picked += take(ordered, NATURE_SLOTS)
     picked += take([c for c in CAMS if c.get("city")], 99)
     return {"cams": [{"id": c["id"], "label": c["label"], "sub": c["sub"]} for c in picked],
-            "down": down, "updated": _now()}
+            "down": down, "dark": dark, "updated": _now()}
 
 # ------------------------------------------------------ this week for you
 # picks.json is written by a separate job (it is personal and git-ignored). Shape:
