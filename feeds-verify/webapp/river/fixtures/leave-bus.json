@@ -1,0 +1,243 @@
+{
+ "_note": "An event in 50 minutes and the best way there is a bus, not the L.",
+ "_now": "2026-03-10T17:40:00-04:00",
+ "_base": "quiet",
+ "ferry": {
+  "north_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:15pm"
+   },
+   "last_dest": {
+    "Wall St": "9:15pm",
+    "E 34 St": "9:04pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 7,
+     "time": "5:47pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 22,
+     "time": "6:02pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 33,
+     "time": "6:13pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 48,
+     "time": "6:28pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 59,
+     "time": "6:39pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 74,
+     "time": "6:54pm"
+    }
+   ]
+  },
+  "south_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "E 34 St": "9:12pm",
+    "Wall St": "8:57pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 4,
+     "time": "5:44pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 15,
+     "time": "5:55pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 30,
+     "time": "6:10pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 41,
+     "time": "6:21pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 56,
+     "time": "6:36pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 67,
+     "time": "6:47pm"
+    }
+   ]
+  },
+  "updated": "17:40"
+ },
+ "nextevent": {
+  "event": {
+   "location": "200 Example St, Brooklyn, NY 11211, USA",
+   "mins_until": 50,
+   "summary": "Board games at Alex's",
+   "when": "Tue 6:30 PM"
+  },
+  "modes": [
+   {
+    "color": "yellow",
+    "detail": "B62 from Driggs Av/Dock St 5:57 PM to Sample Av/Mill St",
+    "key": "train",
+    "leave_at": "2026-03-10T17:52:00-04:00",
+    "leave_by": "5:52 PM",
+    "leave_in_min": 12,
+    "meters": 4100,
+    "mins": 33,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "yellow",
+    "key": "car",
+    "leave_at": "2026-03-10T18:09:00-04:00",
+    "leave_by": "6:09 PM",
+    "leave_in_min": 29,
+    "meters": 4300,
+    "mins": 21,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "green",
+    "key": "bike",
+    "leave_at": "2026-03-10T18:14:00-04:00",
+    "leave_by": "6:14 PM",
+    "leave_in_min": 34,
+    "meters": 3700,
+    "mins": 16,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "17:40"
+ },
+ "nitehawk": {
+  "date": "2026-03-10",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "available",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Today",
+  "updated": "17:40",
+  "venue": "Corner Cinema"
+ },
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T17:38:00-04:00",
+   "ok": true
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T17:38:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-09T14:10:00-04:00",
+    "id": "demo-1",
+    "name": "Bag of coffee",
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-2",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-10T17:38:00-04:00",
+  "waiting": []
+ }
+}

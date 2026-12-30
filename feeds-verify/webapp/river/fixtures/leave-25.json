@@ -1,0 +1,47 @@
+{
+ "_note": "An event in 25 minutes: the first way out leaves in 6.",
+ "_now": "2026-03-11T08:41:00-04:00",
+ "_base": "busy",
+ "nextevent": {
+  "event": {
+   "location": "200 Example St, Brooklyn, NY 11211, USA",
+   "mins_until": 25,
+   "summary": "Coffee with Robin",
+   "when": "Wed 9:06 AM"
+  },
+  "modes": [
+   {
+    "color": "yellow",
+    "key": "car",
+    "leave_at": "2026-03-11T08:47:00-04:00",
+    "leave_by": "8:47 AM",
+    "leave_in_min": 6,
+    "meters": 4300,
+    "mins": 19,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "red",
+    "detail": "B62 from Driggs Av/Dock St 8:54 AM to Sample Av/Mill St",
+    "key": "train",
+    "leave_at": "2026-03-11T08:50:00-04:00",
+    "leave_by": "8:50 AM",
+    "leave_in_min": 9,
+    "meters": 4100,
+    "mins": 15,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "yellow",
+    "key": "bike",
+    "leave_at": "2026-03-11T08:54:00-04:00",
+    "leave_by": "8:54 AM",
+    "leave_in_min": 13,
+    "meters": 3700,
+    "mins": 12,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "08:41"
+ }
+}

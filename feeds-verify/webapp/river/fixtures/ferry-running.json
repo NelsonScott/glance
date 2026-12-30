@@ -1,0 +1,243 @@
+{
+ "_note": "Boats in both directions within 30 minutes.",
+ "_now": "2026-03-10T14:20:00-04:00",
+ "_base": "quiet",
+ "ferry": {
+  "north_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "E 34 St": "9:01pm",
+    "Wall St": "9:12pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 11,
+     "time": "2:31pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 22,
+     "time": "2:42pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 37,
+     "time": "2:57pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 48,
+     "time": "3:08pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 63,
+     "time": "3:23pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 74,
+     "time": "3:34pm"
+    }
+   ]
+  },
+  "south_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "Wall St": "8:57pm",
+    "E 34 St": "9:12pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 7,
+     "time": "2:27pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 22,
+     "time": "2:42pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 33,
+     "time": "2:53pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 48,
+     "time": "3:08pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 59,
+     "time": "3:19pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 74,
+     "time": "3:34pm"
+    }
+   ]
+  },
+  "updated": "14:20"
+ },
+ "nextevent": {
+  "event": {
+   "location": "200 Example St, Brooklyn, NY 11211, USA",
+   "mins_until": 4600,
+   "summary": "Dinner with Alex",
+   "when": "Fri 7:00 PM"
+  },
+  "modes": [
+   {
+    "color": "green",
+    "detail": "B62 from Driggs Av/Dock St 6:20 PM to Sample Av/Mill St",
+    "key": "train",
+    "leave_at": "2026-03-13T18:14:00-04:00",
+    "leave_by": "6:14 PM",
+    "leave_in_min": 4554,
+    "meters": 4100,
+    "mins": 39,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "green",
+    "key": "car",
+    "leave_at": "2026-03-13T18:43:00-04:00",
+    "leave_by": "6:43 PM",
+    "leave_in_min": 4583,
+    "meters": 3900,
+    "mins": 17,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "green",
+    "key": "bike",
+    "leave_at": "2026-03-13T18:46:00-04:00",
+    "leave_by": "6:46 PM",
+    "leave_in_min": 4586,
+    "meters": 3700,
+    "mins": 14,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "14:20"
+ },
+ "nitehawk": {
+  "date": "2026-03-10",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "available",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Today",
+  "updated": "14:20",
+  "venue": "Corner Cinema"
+ },
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T14:18:00-04:00",
+   "ok": true
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T14:18:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-09T14:10:00-04:00",
+    "id": "demo-1",
+    "name": "Bag of coffee",
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-2",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-10T14:18:00-04:00",
+  "waiting": []
+ }
+}

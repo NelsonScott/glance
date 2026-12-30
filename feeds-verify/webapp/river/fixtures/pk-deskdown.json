@@ -1,0 +1,30 @@
+{
+ "_note": "The front desk has not answered for six hours, and nothing else is waiting.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T17:50:00-04:00",
+   "ok": false
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "mail_room": [],
+  "mailbox": [],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-1",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-10T23:50:00-04:00",
+  "waiting": []
+ }
+}

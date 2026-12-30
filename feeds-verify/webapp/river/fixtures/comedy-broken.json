@@ -1,0 +1,25 @@
+{
+ "_note": "One venue's page could not be read, and there is no show today.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "comedy": {
+  "updated": "23:52",
+  "venues": [
+   {
+    "shows": [
+     {
+      "date": "2026-03-14",
+      "time": "8:00pm",
+      "title": "Two-Drink Maximum: The Musical"
+     }
+    ],
+    "venue": "Basement Laughs"
+   },
+   {
+    "note": "scrape error: RuntimeError: could not find app.js bundle in homepage",
+    "shows": [],
+    "venue": "Flop House"
+   }
+  ]
+ }
+}

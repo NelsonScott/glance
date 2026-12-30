@@ -1,0 +1,268 @@
+{
+ "_note": "One show tonight, one on another date.",
+ "_now": "2026-03-10T18:05:00-04:00",
+ "_base": "quiet",
+ "comedy": {
+  "updated": "18:05",
+  "venues": [
+   {
+    "shows": [
+     {
+      "date": "2026-03-10",
+      "time": "8:00pm",
+      "title": "Tuesday Night Try-Outs"
+     }
+    ],
+    "venue": "Basement Laughs"
+   },
+   {
+    "shows": [
+     {
+      "date": "2026-03-14",
+      "time": "9:30pm",
+      "title": "The Improvised Weather Report"
+     }
+    ],
+    "venue": "Flop House"
+   }
+  ]
+ },
+ "ferry": {
+  "north_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:15pm"
+   },
+   "last_dest": {
+    "Wall St": "9:15pm",
+    "E 34 St": "9:04pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 8,
+     "time": "6:13pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 23,
+     "time": "6:28pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 34,
+     "time": "6:39pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 49,
+     "time": "6:54pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 60,
+     "time": "7:05pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 75,
+     "time": "7:20pm"
+    }
+   ]
+  },
+  "south_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "E 34 St": "9:12pm",
+    "Wall St": "8:57pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 5,
+     "time": "6:10pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 16,
+     "time": "6:21pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 31,
+     "time": "6:36pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 42,
+     "time": "6:47pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 57,
+     "time": "7:02pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 68,
+     "time": "7:13pm"
+    }
+   ]
+  },
+  "updated": "18:05"
+ },
+ "nextevent": {
+  "event": {
+   "location": "200 Example St, Brooklyn, NY 11211, USA",
+   "mins_until": 4375,
+   "summary": "Dinner with Alex",
+   "when": "Fri 7:00 PM"
+  },
+  "modes": [
+   {
+    "color": "green",
+    "detail": "B62 from Driggs Av/Dock St 6:20 PM to Sample Av/Mill St",
+    "key": "train",
+    "leave_at": "2026-03-13T18:14:00-04:00",
+    "leave_by": "6:14 PM",
+    "leave_in_min": 4329,
+    "meters": 4100,
+    "mins": 39,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "green",
+    "key": "car",
+    "leave_at": "2026-03-13T18:43:00-04:00",
+    "leave_by": "6:43 PM",
+    "leave_in_min": 4358,
+    "meters": 3900,
+    "mins": 17,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "green",
+    "key": "bike",
+    "leave_at": "2026-03-13T18:46:00-04:00",
+    "leave_by": "6:46 PM",
+    "leave_in_min": 4361,
+    "meters": 3700,
+    "mins": 14,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "18:05"
+ },
+ "nitehawk": {
+  "date": "2026-03-10",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "available",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Today",
+  "updated": "18:05",
+  "venue": "Corner Cinema"
+ },
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T18:03:00-04:00",
+   "ok": true
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T18:03:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-09T14:10:00-04:00",
+    "id": "demo-1",
+    "name": "Bag of coffee",
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-2",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-10T18:03:00-04:00",
+  "waiting": []
+ }
+}

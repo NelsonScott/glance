@@ -1,0 +1,429 @@
+{
+ "_note": "A quiet, overcast night: nothing urgent anywhere, no boats left, one parcel in the mail room.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "build": "fixture",
+ "citibike": {
+  "stations": [
+   {
+    "bikes": 18,
+    "dist": 0.0,
+    "docks": 14,
+    "ebikes": 7,
+    "name": "Dock St & Water Av"
+   },
+   {
+    "bikes": 24,
+    "dist": 0.1,
+    "docks": 19,
+    "ebikes": 9,
+    "name": "Pier Av & Mill St"
+   },
+   {
+    "bikes": 31,
+    "dist": 0.2,
+    "docks": 22,
+    "ebikes": 12,
+    "name": "Foundry St & Quay Av"
+   }
+  ],
+  "updated": "23:52"
+ },
+ "comedy": {
+  "updated": "23:52",
+  "venues": [
+   {
+    "shows": [
+     {
+      "date": "2026-03-14",
+      "time": "8:00pm",
+      "title": "Two-Drink Maximum: The Musical"
+     }
+    ],
+    "venue": "Basement Laughs"
+   },
+   {
+    "shows": [],
+    "venue": "Flop House"
+   }
+  ]
+ },
+ "ferry": {
+  "north_williamsburg": {
+   "last": {
+    "day": "tomorrow",
+    "time": "9:15pm"
+   },
+   "last_dest": {
+    "Wall St": "9:15pm",
+    "E 34 St": "9:04pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "tomorrow",
+     "dest": "Wall St",
+     "in_min": 399,
+     "time": "6:31am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "E 34 St",
+     "in_min": 414,
+     "time": "6:46am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "Wall St",
+     "in_min": 425,
+     "time": "6:57am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "E 34 St",
+     "in_min": 440,
+     "time": "7:12am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "Wall St",
+     "in_min": 451,
+     "time": "7:23am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "E 34 St",
+     "in_min": 466,
+     "time": "7:38am"
+    }
+   ]
+  },
+  "south_williamsburg": {
+   "last": {
+    "day": "tomorrow",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "Wall St": "8:57pm",
+    "E 34 St": "9:12pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "tomorrow",
+     "dest": "Wall St",
+     "in_min": 407,
+     "time": "6:39am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "E 34 St",
+     "in_min": 422,
+     "time": "6:54am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "Wall St",
+     "in_min": 433,
+     "time": "7:05am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "E 34 St",
+     "in_min": 448,
+     "time": "7:20am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "Wall St",
+     "in_min": 459,
+     "time": "7:31am"
+    },
+    {
+     "day": "tomorrow",
+     "dest": "E 34 St",
+     "in_min": 474,
+     "time": "7:46am"
+    }
+   ]
+  },
+  "updated": "23:52"
+ },
+ "ltrain": {
+  "alert_count": 0,
+  "alerts": [],
+  "brooklyn": [
+   4,
+   15,
+   27,
+   39
+  ],
+  "manhattan": [
+   6,
+   18,
+   30,
+   42
+  ],
+  "station": "Bedford Av",
+  "updated": "23:52"
+ },
+ "nextevent": {
+  "event": {
+   "location": "200 Example St, Brooklyn, NY 11211, USA",
+   "mins_until": 4028,
+   "summary": "Dinner with Alex",
+   "when": "Fri 7:00 PM"
+  },
+  "modes": [
+   {
+    "color": "green",
+    "detail": "B62 from Driggs Av/Dock St 6:20 PM to Sample Av/Mill St",
+    "key": "train",
+    "leave_at": "2026-03-13T18:14:00-04:00",
+    "leave_by": "6:14 PM",
+    "leave_in_min": 3982,
+    "meters": 4100,
+    "mins": 39,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "green",
+    "key": "car",
+    "leave_at": "2026-03-13T18:43:00-04:00",
+    "leave_by": "6:43 PM",
+    "leave_in_min": 4011,
+    "meters": 3900,
+    "mins": 17,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "green",
+    "key": "bike",
+    "leave_at": "2026-03-13T18:46:00-04:00",
+    "leave_by": "6:46 PM",
+    "leave_in_min": 4014,
+    "meters": 3700,
+    "mins": 14,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "23:52"
+ },
+ "nitehawk": {
+  "date": "2026-03-11",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "available",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Tomorrow",
+  "updated": "23:52",
+  "venue": "Corner Cinema"
+ },
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-09T14:10:00-04:00",
+    "id": "demo-1",
+    "name": "Bag of coffee",
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-2",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-10T23:50:00-04:00",
+  "waiting": []
+ },
+ "picks": {
+  "announced": [],
+  "generated": "2026-03-09",
+  "picks": [
+   {
+    "category": "music",
+    "day": "WED",
+    "hot": false,
+    "price_from": 25,
+    "tag": null,
+    "time": "7:00p",
+    "title": "Two Pianos, One Bench",
+    "venue": "Harbor Hall",
+    "why": "A duo plays requests from slips of paper"
+   },
+   {
+    "category": "theatre",
+    "day": "THU",
+    "hot": false,
+    "price_from": 48,
+    "tag": "going fast",
+    "time": "8:00p",
+    "title": "The Lighthouse Keeper's Union",
+    "venue": "Little Pier Theatre",
+    "why": "A new comedy about a strike of three people"
+   },
+   {
+    "category": "sports",
+    "day": "FRI",
+    "hot": true,
+    "price_from": 32,
+    "tag": null,
+    "time": "7:30p",
+    "title": "River City vs. Lakeside",
+    "venue": "Example Arena",
+    "why": "Last home game before a long road trip"
+   },
+   {
+    "category": "food",
+    "day": "SAT",
+    "hot": false,
+    "price_from": null,
+    "tag": null,
+    "time": "11:00a",
+    "title": "Sunday-size dumpling fair",
+    "venue": "Mill Street Yard",
+    "why": "Twenty stalls, and small plates at every one"
+   },
+   {
+    "category": "class",
+    "day": "SUN",
+    "hot": false,
+    "price_from": 60,
+    "tag": null,
+    "time": "3:00p",
+    "title": "Clay for people who can't",
+    "venue": "Kiln & Co. Studio",
+    "why": "A two-hour class; they fire it and mail it"
+   },
+   {
+    "category": "comedy",
+    "day": "MON",
+    "hot": false,
+    "price_from": 20,
+    "tag": null,
+    "time": "8:30p",
+    "title": "Late Show Stand-Up Swap",
+    "venue": "The Lantern Room",
+    "why": "Six comics trade sets and tell each other's jokes"
+   }
+  ],
+  "updated": "23:52"
+ },
+ "weather": {
+  "code": 3,
+  "desc": "Overcast",
+  "feels": 40,
+  "forecast": [
+   {
+    "code": 3,
+    "date": "2026-03-10",
+    "desc": "Overcast",
+    "max": 49,
+    "min": 38,
+    "precip": 5
+   },
+   {
+    "code": 75,
+    "date": "2026-03-11",
+    "desc": "Heavy snow",
+    "max": 37,
+    "min": 28,
+    "precip": 80
+   },
+   {
+    "code": 2,
+    "date": "2026-03-12",
+    "desc": "Partly cloudy",
+    "max": 42,
+    "min": 30,
+    "precip": 10
+   },
+   {
+    "code": 0,
+    "date": "2026-03-13",
+    "desc": "Clear",
+    "max": 48,
+    "min": 33,
+    "precip": 0
+   }
+  ],
+  "high": 49,
+  "humidity": 60,
+  "low": 38,
+  "sunrise": "07:12",
+  "sunset": "18:58",
+  "temp": 44,
+  "updated": "23:52",
+  "uv": 2,
+  "uv_cat": "Low",
+  "wind": 6,
+  "wind_dir": "NW"
+ }
+}

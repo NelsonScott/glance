@@ -1,0 +1,293 @@
+{
+ "_note": "An event exactly 120 minutes away on a clear day: the leaving block has just switched on, all three ways green.",
+ "_now": "2026-03-10T13:30:00-04:00",
+ "_base": "quiet",
+ "ferry": {
+  "north_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:15pm"
+   },
+   "last_dest": {
+    "E 34 St": "9:04pm",
+    "Wall St": "9:15pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 12,
+     "time": "1:42pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 23,
+     "time": "1:53pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 38,
+     "time": "2:08pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 49,
+     "time": "2:19pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 64,
+     "time": "2:34pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 75,
+     "time": "2:45pm"
+    }
+   ]
+  },
+  "south_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "Wall St": "8:57pm",
+    "E 34 St": "9:12pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 5,
+     "time": "1:35pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 20,
+     "time": "1:50pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 31,
+     "time": "2:01pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 46,
+     "time": "2:16pm"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 57,
+     "time": "2:27pm"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 72,
+     "time": "2:42pm"
+    }
+   ]
+  },
+  "updated": "13:30"
+ },
+ "nextevent": {
+  "event": {
+   "location": "Harbor Hall, 45 Sample Av, New York, NY 10011, USA",
+   "mins_until": 120,
+   "summary": "Lunch with Sam",
+   "when": "Tue 3:30 PM"
+  },
+  "modes": [
+   {
+    "color": "green",
+    "detail": "L from Bedford Av 2:54 PM to 8 Av",
+    "key": "train",
+    "leave_at": "2026-03-10T14:48:00-04:00",
+    "leave_by": "2:48 PM",
+    "leave_in_min": 78,
+    "meters": 7600,
+    "mins": 36,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "green",
+    "key": "car",
+    "leave_at": "2026-03-10T15:01:00-04:00",
+    "leave_by": "3:01 PM",
+    "leave_in_min": 91,
+    "meters": 9800,
+    "mins": 29,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "green",
+    "key": "bike",
+    "leave_at": "2026-03-10T15:05:00-04:00",
+    "leave_by": "3:05 PM",
+    "leave_in_min": 95,
+    "meters": 7100,
+    "mins": 25,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "13:30"
+ },
+ "nitehawk": {
+  "date": "2026-03-10",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "available",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Today",
+  "updated": "13:30",
+  "venue": "Corner Cinema"
+ },
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T13:28:00-04:00",
+   "ok": true
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T13:28:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-09T14:10:00-04:00",
+    "id": "demo-1",
+    "name": "Bag of coffee",
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-2",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-10T13:28:00-04:00",
+  "waiting": []
+ },
+ "weather": {
+  "code": 0,
+  "desc": "Clear",
+  "feels": 50,
+  "forecast": [
+   {
+    "code": 0,
+    "date": "2026-03-10",
+    "desc": "Clear",
+    "max": 54,
+    "min": 39,
+    "precip": 0
+   },
+   {
+    "code": 75,
+    "date": "2026-03-11",
+    "desc": "Heavy snow",
+    "max": 37,
+    "min": 28,
+    "precip": 80
+   },
+   {
+    "code": 2,
+    "date": "2026-03-12",
+    "desc": "Partly cloudy",
+    "max": 42,
+    "min": 30,
+    "precip": 10
+   },
+   {
+    "code": 0,
+    "date": "2026-03-13",
+    "desc": "Clear",
+    "max": 48,
+    "min": 33,
+    "precip": 0
+   }
+  ],
+  "high": 54,
+  "humidity": 41,
+  "low": 39,
+  "sunrise": "07:12",
+  "sunset": "18:58",
+  "temp": 52,
+  "updated": "13:30",
+  "uv": 4,
+  "uv_cat": "Moderate",
+  "wind": 7,
+  "wind_dir": "W"
+ }
+}

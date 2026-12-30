@@ -1,0 +1,479 @@
+{
+ "_note": "A busy snowy morning: an appointment in 49 minutes, four things to pick up, boats and trains running.",
+ "_now": "2026-03-11T08:41:00-04:00",
+ "build": "fixture",
+ "citibike": {
+  "stations": [
+   {
+    "bikes": 3,
+    "dist": 0.0,
+    "docks": 17,
+    "ebikes": 1,
+    "name": "Dock St & Water Av"
+   },
+   {
+    "bikes": 9,
+    "dist": 0.1,
+    "docks": 12,
+    "ebikes": 4,
+    "name": "Pier Av & Mill St"
+   },
+   {
+    "bikes": 14,
+    "dist": 0.2,
+    "docks": 20,
+    "ebikes": 5,
+    "name": "Foundry St & Quay Av"
+   }
+  ],
+  "updated": "08:41"
+ },
+ "comedy": {
+  "updated": "08:41",
+  "venues": [
+   {
+    "shows": [
+     {
+      "date": "2026-03-11",
+      "time": "8:00pm",
+      "title": "Snow Day Stand-Up"
+     }
+    ],
+    "venue": "Basement Laughs"
+   },
+   {
+    "shows": [
+     {
+      "date": "2026-03-14",
+      "time": "9:30pm",
+      "title": "The Improvised Weather Report"
+     }
+    ],
+    "venue": "Flop House"
+   }
+  ]
+ },
+ "ferry": {
+  "north_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:07pm"
+   },
+   "last_dest": {
+    "E 34 St": "8:57pm",
+    "Wall St": "9:07pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 8,
+     "time": "8:49am"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 18,
+     "time": "8:59am"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 34,
+     "time": "9:15am"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 44,
+     "time": "9:25am"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 60,
+     "time": "9:41am"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 70,
+     "time": "9:51am"
+    }
+   ]
+  },
+  "south_williamsburg": {
+   "last": {
+    "day": "today",
+    "time": "9:12pm"
+   },
+   "last_dest": {
+    "Wall St": "8:57pm",
+    "E 34 St": "9:12pm"
+   },
+   "realtime_min": [],
+   "scheduled": [
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 8,
+     "time": "8:49am"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 23,
+     "time": "9:04am"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 34,
+     "time": "9:15am"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 49,
+     "time": "9:30am"
+    },
+    {
+     "day": "today",
+     "dest": "Wall St",
+     "in_min": 60,
+     "time": "9:41am"
+    },
+    {
+     "day": "today",
+     "dest": "E 34 St",
+     "in_min": 75,
+     "time": "9:56am"
+    }
+   ]
+  },
+  "updated": "08:41"
+ },
+ "ltrain": {
+  "alert_count": 1,
+  "alerts": [
+   "[L] trains are running with delays after a signal repair at Bedford Av"
+  ],
+  "brooklyn": [
+   2,
+   8,
+   14,
+   21
+  ],
+  "manhattan": [
+   3,
+   9,
+   16,
+   24
+  ],
+  "station": "Bedford Av",
+  "updated": "08:41"
+ },
+ "nextevent": {
+  "event": {
+   "location": "Harbor Hall, 45 Sample Av, New York, NY 10011, USA",
+   "mins_until": 49,
+   "summary": "Dentist",
+   "when": "Wed 9:30 AM"
+  },
+  "modes": [
+   {
+    "color": "red",
+    "key": "car",
+    "leave_at": "2026-03-11T08:44:00-04:00",
+    "leave_by": "8:44 AM",
+    "leave_in_min": 3,
+    "meters": 9800,
+    "mins": 46,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "yellow",
+    "detail": "L from Bedford Av 8:58 AM to 8 Av",
+    "key": "train",
+    "leave_at": "2026-03-11T08:52:00-04:00",
+    "leave_by": "8:52 AM",
+    "leave_in_min": 11,
+    "meters": 7600,
+    "mins": 33,
+    "mode": "🚆 Train"
+   },
+   {
+    "color": "green",
+    "key": "bike",
+    "leave_at": "2026-03-11T09:14:00-04:00",
+    "leave_by": "9:14 AM",
+    "leave_in_min": 33,
+    "meters": 7100,
+    "mins": 16,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "08:41"
+ },
+ "nitehawk": {
+  "date": "2026-03-11",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "available",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Today",
+  "updated": "08:41",
+  "venue": "Corner Cinema"
+ },
+ "packages": {
+  "desk": {
+   "checked": "2026-03-11T08:39:00-04:00",
+   "ok": true
+  },
+  "late": [
+   {
+    "carrier": "USPS",
+    "days_late": 4,
+    "due": "2026-03-07T23:59:00-05:00",
+    "shipped": "2026-03-02T10:00:00-05:00",
+    "id": "demo-7",
+    "name": "Screw kit",
+    "store": "Tool Example"
+   }
+  ],
+  "mail": {
+   "checked": "2026-03-11T08:39:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-10T14:10:00-04:00",
+    "id": "demo-5",
+    "name": "Bag of coffee",
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [
+   {
+    "carrier": "USPS",
+    "delivered": "2026-03-10T13:30:00-04:00",
+    "id": "demo-6",
+    "name": "Wall calendar",
+    "store": "Paper Example"
+   }
+  ],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-8",
+    "name": "Desk lamp",
+    "store": "Lamp Example"
+   }
+  ],
+  "updated": "2026-03-11T08:39:00-04:00",
+  "waiting": [
+   {
+    "carrier": "FedEx",
+    "since": "2026-03-10T16:20:00-04:00",
+    "id": "demo-3",
+    "name": "Winter boots",
+    "store": "Shoe Example"
+   },
+   {
+    "carrier": "UPS",
+    "since": "2026-03-10T11:05:00-04:00",
+    "id": "demo-4",
+    "name": null,
+    "store": "Bean Example"
+   }
+  ]
+ },
+ "picks": {
+  "announced": [
+   {
+    "dates": "Sat Mar 28",
+    "day": "MAR 28",
+    "room": "The Lantern Room",
+    "tag": "tickets",
+    "time": "7:00p",
+    "title": "An Evening of Unfinished Songs"
+   }
+  ],
+  "generated": "2026-03-10",
+  "picks": [
+   {
+    "category": "theatre",
+    "day": "TONIGHT",
+    "hot": false,
+    "price_from": 35,
+    "tag": null,
+    "time": "7:30p",
+    "title": "Snowed In: A Radio Play",
+    "venue": "Little Pier Theatre",
+    "why": "Live sound effects, and hot cider at the bar"
+   },
+   {
+    "category": "theatre",
+    "day": "THU",
+    "hot": false,
+    "price_from": 48,
+    "tag": "going fast",
+    "time": "8:00p",
+    "title": "The Lighthouse Keeper's Union",
+    "venue": "Little Pier Theatre",
+    "why": "A new comedy about a strike of three people"
+   },
+   {
+    "category": "sports",
+    "day": "FRI",
+    "hot": true,
+    "price_from": 32,
+    "tag": null,
+    "time": "7:30p",
+    "title": "River City vs. Lakeside",
+    "venue": "Example Arena",
+    "why": "Last home game before a long road trip"
+   },
+   {
+    "category": "food",
+    "day": "SAT",
+    "hot": false,
+    "price_from": null,
+    "tag": null,
+    "time": "11:00a",
+    "title": "Dumpling fair",
+    "venue": "Mill Street Yard",
+    "why": "Twenty stalls, and small plates at every one"
+   },
+   {
+    "category": "class",
+    "day": "SUN",
+    "hot": false,
+    "price_from": 60,
+    "tag": null,
+    "time": "3:00p",
+    "title": "Clay for people who can't",
+    "venue": "Kiln & Co. Studio",
+    "why": "A two-hour class; they fire it and mail it"
+   },
+   {
+    "category": "comedy",
+    "day": "MON",
+    "hot": false,
+    "price_from": 20,
+    "tag": null,
+    "time": "8:30p",
+    "title": "Late Show Stand-Up Swap",
+    "venue": "The Lantern Room",
+    "why": "Six comics trade sets and tell each other's jokes"
+   }
+  ],
+  "updated": "08:41"
+ },
+ "weather": {
+  "code": 75,
+  "desc": "Heavy snow",
+  "feels": 19,
+  "forecast": [
+   {
+    "code": 75,
+    "date": "2026-03-11",
+    "desc": "Heavy snow",
+    "max": 33,
+    "min": 26,
+    "precip": 80
+   },
+   {
+    "code": 73,
+    "date": "2026-03-12",
+    "desc": "Snow",
+    "max": 34,
+    "min": 24,
+    "precip": 55
+   },
+   {
+    "code": 3,
+    "date": "2026-03-13",
+    "desc": "Overcast",
+    "max": 39,
+    "min": 29,
+    "precip": 10
+   },
+   {
+    "code": 2,
+    "date": "2026-03-14",
+    "desc": "Partly cloudy",
+    "max": 44,
+    "min": 32,
+    "precip": 5
+   }
+  ],
+  "high": 33,
+  "humidity": 91,
+  "low": 26,
+  "sunrise": "07:12",
+  "sunset": "18:58",
+  "temp": 29,
+  "updated": "08:41",
+  "uv": 2,
+  "uv_cat": "Low",
+  "wind": 14,
+  "wind_dir": "NE"
+ }
+}

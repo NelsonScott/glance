@@ -1,0 +1,36 @@
+{
+ "_note": "Leave now: the first way out goes this minute, the second in 9.",
+ "_now": "2026-03-11T08:41:00-04:00",
+ "_base": "busy",
+ "nextevent": {
+  "event": {
+   "location": "200 Example St, Brooklyn, NY 11211, USA",
+   "mins_until": 20,
+   "summary": "Coffee with Robin",
+   "when": "Wed 9:01 AM"
+  },
+  "modes": [
+   {
+    "color": "red",
+    "key": "car",
+    "leave_at": "2026-03-11T08:41:00-04:00",
+    "leave_by": "8:41 AM",
+    "leave_in_min": 0,
+    "meters": 4300,
+    "mins": 20,
+    "mode": "🚗 Uber"
+   },
+   {
+    "color": "yellow",
+    "key": "bike",
+    "leave_at": "2026-03-11T08:50:00-04:00",
+    "leave_by": "8:50 AM",
+    "leave_in_min": 9,
+    "meters": 3700,
+    "mins": 11,
+    "mode": "🚲 e-bike"
+   }
+  ],
+  "updated": "08:41"
+ }
+}

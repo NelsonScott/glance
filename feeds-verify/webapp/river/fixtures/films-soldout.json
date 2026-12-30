@@ -1,0 +1,67 @@
+{
+ "_note": "One film has every showtime sold out.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "nitehawk": {
+  "date": "2026-03-11",
+  "films": [
+   {
+    "rt": 92,
+    "showtimes": [
+     {
+      "status": "sold_out",
+      "time": "4:15pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "7:00pm"
+     },
+     {
+      "status": "sold_out",
+      "time": "9:40pm"
+     }
+    ],
+    "title": "The Long Tide"
+   },
+   {
+    "rt": 78,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "3:45pm"
+     },
+     {
+      "status": "available",
+      "time": "6:30pm"
+     },
+     {
+      "status": "available",
+      "time": "9:15pm"
+     }
+    ],
+    "title": "Paper Lanterns"
+   },
+   {
+    "rt": 85,
+    "showtimes": [
+     {
+      "status": "available",
+      "time": "5:00pm"
+     },
+     {
+      "status": "available",
+      "time": "7:45pm"
+     },
+     {
+      "status": "available",
+      "time": "10:10pm"
+     }
+    ],
+    "title": "Night Bus to Halifax"
+   }
+  ],
+  "label": "Tomorrow",
+  "updated": "23:52",
+  "venue": "Corner Cinema"
+ }
+}

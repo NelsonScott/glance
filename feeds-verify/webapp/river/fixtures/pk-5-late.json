@@ -1,0 +1,95 @@
+{
+ "_note": "Five to pick up across desk, mail room and mailbox, two late, two on the way, with long names.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "late": [
+   {
+    "carrier": "USPS",
+    "days_late": 2,
+    "due": "2026-03-08T23:59:00-04:00",
+    "shipped": "2026-03-03T10:00:00-05:00",
+    "id": "demo-6",
+    "name": "Magnetic Screwdriver Kit, 64 Pieces, with Folding Case",
+    "store": "Tool Example"
+   },
+   {
+    "carrier": "UPS",
+    "days_late": 6,
+    "due": "2026-03-04T23:59:00-05:00",
+    "shipped": "2026-02-26T15:20:00-05:00",
+    "id": "demo-7",
+    "name": "Hand-Thrown Ceramic Planter with Saucer, 10 Inch, Speckled White",
+    "store": "Pot Example"
+   }
+  ],
+  "mail": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "mail_room": [
+   {
+    "carrier": "Amazon",
+    "delivered": "2026-03-10T13:05:00-04:00",
+    "id": "demo-3",
+    "name": "Adjustable Under-Desk Footrest with Washable Cover and Two Heights",
+    "store": "Desk Example"
+   },
+   {
+    "carrier": "UPS",
+    "delivered": "2026-03-09T14:10:00-04:00",
+    "id": "demo-4",
+    "name": null,
+    "store": "Bean Example"
+   }
+  ],
+  "mailbox": [
+   {
+    "carrier": "USPS",
+    "delivered": "2026-03-10T12:55:00-04:00",
+    "id": "demo-5",
+    "name": "Replacement Watch Strap, 20 mm, Dark Brown Leather",
+    "store": "Strap Example"
+   }
+  ],
+  "on_way": [
+   {
+    "carrier": "USPS",
+    "due": "2026-03-12T23:59:00-04:00",
+    "shipped": "2026-03-09T09:05:00-04:00",
+    "id": "demo-8",
+    "name": "Dimmable Reading Lamp with Clamp and Three Colour Temperatures",
+    "store": "Lamp Example"
+   },
+   {
+    "carrier": "UPS",
+    "due": null,
+    "shipped": "2026-03-10T08:45:00-04:00",
+    "id": "demo-9",
+    "name": "Insulated Winter Gloves, Touchscreen Fingertips, Size Medium",
+    "store": "Glove Example"
+   }
+  ],
+  "updated": "2026-03-10T23:50:00-04:00",
+  "waiting": [
+   {
+    "carrier": "FedEx",
+    "since": "2026-03-08T16:16:00-04:00",
+    "id": "demo-1",
+    "name": "Stainless Steel Pour-Over Kettle with Thermometer, 1.2 Litre, Matte Black",
+    "store": "Kettle Example"
+   },
+   {
+    "carrier": "UPS",
+    "since": "2026-03-10T11:40:00-04:00",
+    "id": "demo-2",
+    "name": "Extra Long Cotton Bath Towels, Set of Six, Warm Sand",
+    "store": "Towel Example"
+   }
+  ]
+ }
+}

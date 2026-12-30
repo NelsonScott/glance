@@ -1,0 +1,8 @@
+{
+ "_note": "The ferry feed could not be read.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "ferry": {
+  "error": "timed out reading the ferry timetable"
+ }
+}

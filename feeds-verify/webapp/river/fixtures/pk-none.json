@@ -1,0 +1,21 @@
+{
+ "_note": "No packages anywhere; the desk was read two minutes ago.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "packages": {
+  "desk": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "late": [],
+  "mail": {
+   "checked": "2026-03-10T23:50:00-04:00",
+   "ok": true
+  },
+  "mail_room": [],
+  "mailbox": [],
+  "on_way": [],
+  "updated": "2026-03-10T23:50:00-04:00",
+  "waiting": []
+ }
+}

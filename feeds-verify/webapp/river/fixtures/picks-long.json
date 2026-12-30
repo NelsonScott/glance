@@ -1,0 +1,95 @@
+{
+ "_note": "Six picks with very long titles and reasons, two with tags, plus two announced shows.",
+ "_now": "2026-03-10T23:52:00-04:00",
+ "_base": "quiet",
+ "picks": {
+  "announced": [
+   {
+    "dates": "Sat Mar 28",
+    "day": "MAR 28",
+    "room": "The Lantern Room",
+    "tag": "tickets",
+    "time": "7:00p",
+    "title": "An Evening of Unfinished Songs and the Stories of Why They Stopped"
+   },
+   {
+    "dates": "Sat Apr 4",
+    "day": "APR 4",
+    "room": "Harbor Hall",
+    "tag": "tickets",
+    "time": "8:00p",
+    "title": "The Annual Reading of Letters Nobody Sent, Now with a String Quartet"
+   }
+  ],
+  "generated": "2026-03-09",
+  "picks": [
+   {
+    "category": "music",
+    "day": "WED",
+    "hot": false,
+    "price_from": 25,
+    "tag": null,
+    "time": "7:00p",
+    "title": "Two Pianos, One Bench, and a Hat Full of Requests from the Front Row",
+    "venue": "Harbor Hall",
+    "why": "The duo plays whatever the audience writes down, in order, with no rehearsal and a short break for tea and cake"
+   },
+   {
+    "category": "theatre",
+    "day": "THU",
+    "hot": false,
+    "price_from": 48,
+    "tag": "going fast",
+    "time": "8:00p",
+    "title": "The Lighthouse Keeper's Union: A Comedy in Three Acts and One Very Long Storm",
+    "venue": "Little Pier Theatre",
+    "why": "Three keepers go on strike in the worst week of the year; early audiences laughed most at the quiet second act"
+   },
+   {
+    "category": "sports",
+    "day": "FRI",
+    "hot": false,
+    "price_from": 32,
+    "tag": null,
+    "time": "7:30p",
+    "title": "River City vs. Lakeside, the Last Home Game Before a Two-Week Road Trip",
+    "venue": "Example Arena",
+    "why": "The two teams have split their first four games, and both regular goalkeepers are back from injury this week"
+   },
+   {
+    "category": "food",
+    "day": "SAT",
+    "hot": false,
+    "price_from": null,
+    "tag": null,
+    "time": "11:00a",
+    "title": "Mill Street Dumpling Fair with Twenty Stalls and a Folding Contest at Noon",
+    "venue": "Mill Street Yard",
+    "why": "Small plates at every stall, a covered yard if it rains, and a contest that anybody can enter on the day itself"
+   },
+   {
+    "category": "class",
+    "day": "SUN",
+    "hot": true,
+    "price_from": 60,
+    "tag": "last seats",
+    "time": "3:00p",
+    "title": "Clay for People Who Can't: A Gentle Two-Hour Class at the Potter's Wheel",
+    "venue": "Kiln & Co. Studio",
+    "why": "No experience needed; the studio fires and glazes your best piece, then mails it to you about three weeks later"
+   },
+   {
+    "category": "comedy",
+    "day": "MON",
+    "hot": false,
+    "price_from": 20,
+    "tag": null,
+    "time": "8:30p",
+    "title": "Late Show Stand-Up Swap, in Which Six Comics Tell Each Other's Best Jokes",
+    "venue": "The Lantern Room",
+    "why": "Each comic gets ten minutes with somebody else's notebook, and the owner of the notebook has to sit in front"
+   }
+  ],
+  "updated": "23:52"
+ }
+}
