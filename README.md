@@ -24,6 +24,23 @@ GLANCE_URL=http://localhost:8090/ open /Applications/Glance.app
 
 LAN access from a phone / TV browser: `http://<glance-host>:8090/`
 
+### Python environment
+
+Made with [uv](https://docs.astral.sh/uv/), on the Python named in `feeds-verify/.python-version`:
+
+```bash
+cd feeds-verify
+uv venv --python "$(cat .python-version)" .venv
+uv pip install --python .venv/bin/python -r requirements-lite.txt   # what the service needs
+```
+
+Not on the system Python: a Fedora release upgrade replaces it and kills every environment built on it (Dec 29 2026,
+ten services down).
+
+Exception: `pc-screensaver/glance-idle.py` (unit `glance-idle.service`) runs on Fedora's `/usr/bin/python3`, because it
+needs `gi` (the `python3-gobject` package) and nothing else outside the standard library. Check before a release
+upgrade: `/usr/bin/python3 -c "from gi.repository import Gio, GLib"`. Checked on Python 3.15.3.
+
 ## Architecture
 
 Three layers:
@@ -59,7 +76,8 @@ feed_server.py ──/all──► live.js ──renders──► tiles
 | `feeds-verify/verify_feeds.py` | one-off feed test helper |
 | `feeds-verify/shoot_ha.py`     | vestigial — screenshot helper for the old HA Lovelace "Glance" dashboard, which this app replaced; not part of the active pipeline |
 | `electron/`                   | Electron app + `Glance.command` launcher; packaged into `dist/` |
-| `requirements.txt`            | Python deps (recreate venv: `python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt`) |
+| `feeds-verify/requirements-lite.txt` | Python deps of the service (setup: "Python environment" above) |
+| `requirements.txt`            | the same plus Playwright, only for `comedy.py`, `explore_nitehawk.py` and `shoot_ha.py` |
 
 ## Tiles & data sources
 
