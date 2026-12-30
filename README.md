@@ -90,3 +90,29 @@ Around Town · Next Up with train/Uber/e-bike "leave by" times.
 
 - Only launch `/Applications/Glance.app` — running `npm start` shows a duplicate "Electron" app.
 - Electron catches `SIGTERM`; use `pkill -9` to kill stray instances.
+
+## The river window (a second page, beside the dashboard)
+
+`http://<glance-host>:8090/river.html` is another way to show the same feed: one drawn view over the river whose sky follows
+the real weather and sun times (light by day, dark at night, dawn and dusk between, falling snow or rain), with the live
+camera hung in it as the moon or the sun. The dashboard at `/` is untouched.
+
+| path | what |
+|---|---|
+| `feeds-verify/webapp/river.html` | the page shell |
+| `feeds-verify/webapp/river/config.js` | settings: which take, one departures block or ferries on the water, dim hours, cameras to skip at night |
+| `feeds-verify/webapp/river/words.js` | what the screen says, as pure functions (time until, short address, pick-up count, flags, which L alert counts) |
+| `feeds-verify/webapp/river/words.test.js` | their tests: `node --test feeds-verify/webapp/river/` |
+| `feeds-verify/webapp/river/scene.js` | the picture: sky, far shore, water, boats, snow and rain |
+| `feeds-verify/webapp/river/river.js` · `river.css` | fetch loop, blocks, layout; three takes of the look |
+| `feeds-verify/webapp/river/fixtures/` | invented data for every state of the page |
+| `feeds-verify/webapp/river/fonts/` | Fraunces, Instrument Sans, Overpass, Alfa Slab One, Anton, Abril Fatface (SIL Open Font License, texts beside them) |
+
+Three takes, chosen by `take` in `config.js` or `?take=1|2|3`: 1 the river window, 2 the same with Poster colours, a
+leave-by board and a pick-up block, 3 bolder (slab clock, film marquee, the week as coloured tiles, a train strip).
+
+Test hooks, off unless given in the address: `?data=<fixture>` (a file in `fixtures/`), `?now=<ISO time>`,
+`?sky=clear-day|clear-night|overcast|rain|snow|fog|dawn|dusk`, `?dep=one|split`, `?ff=<n>` (time runs n times faster),
+`?cam=off`, `?noshift`.
+
+The page keeps the last good data when a fetch fails and says quietly how old it is. It reloads itself when its files change.
