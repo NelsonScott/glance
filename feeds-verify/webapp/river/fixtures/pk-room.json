@@ -1,0 +1,15 @@
+{
+ "_note": "The front desk's list is empty and a store says it delivered one package: the number speaks of the mail room and says the desk has not logged it.",
+ "_now": "2026-03-11T08:41:00-04:00",
+ "_base": "quiet",
+ "packages": {
+  "desk": {"checked": "2026-03-11T08:39:00-04:00", "ok": true},
+  "mail": {"checked": "2026-03-11T08:39:00-04:00", "ok": true},
+  "late": [],
+  "mail_room": [{"carrier": "UPS", "delivered": "2026-03-09T13:32:00-04:00", "id": "demo-5", "name": null, "store": "Bean Example"}],
+  "mailbox": [],
+  "on_way": [{"carrier": "USPS", "due": "2026-03-11T23:59:00-04:00", "shipped": "2026-03-09T09:05:00-04:00", "id": "demo-8", "name": "Kitchen things", "store": "Lamp Example"}],
+  "updated": "2026-03-11T08:39:00-04:00",
+  "waiting": []
+ }
+}

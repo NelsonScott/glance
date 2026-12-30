@@ -189,16 +189,21 @@ test('ferry: the first boat is hours away', () => {
 /* ---- packages ---- */
 const fresh = { ok: true, checked: minsAfter(MORNING, -2) };
 const pk = (over) => ({ desk: fresh, mail: fresh, waiting: [], mail_room: [], mailbox: [], on_way: [], late: [], ...over });
-test('pickup: counts desk, mail room and mailbox', () => {
+test('pickup: the number never adds the front desk to what a store says it delivered', () => {
   const one = W.pickup(pk({ mail_room: [{ name: 'Bag of coffee', delivered: '2026-03-10T14:10:00-04:00' }] }), MORNING);
-  same([one.state, one.count, one.big, one.label, one.deskRead], ['ok', 1, '1', 'to pick up downstairs', '8:39 AM']);
-  same(one.groups, [{ key: 'room', label: 'Mail room', flag: true, items: [{ name: 'Bag of coffee', note: 'came Tue 2:10 PM' }] }]);
-  const p = W.pickup(pk({ waiting: [{ name: 'Boots', since: '2026-03-11T08:05:00-04:00' }, { store: 'Bean Example' }], mail_room: [{ carrier: 'UPS' }], mailbox: [{}],
+  same([one.state, one.count, one.sure, one.big, one.label, one.deskRead], ['ok', 1, 0, '1', 'in the mail room, not logged yet', '8:39 AM']);
+  same(one.lines, ['in the mail room,', 'not logged yet']);
+  same(one.groups, [{ key: 'room', label: 'Mail room', flag: true, items: [{ name: 'Bag of coffee', note: 'delivered Tue 2:10 PM' }] }]);
+  const p = W.pickup(pk({ waiting: [{ name: 'Boots', since: '2026-03-11T08:05:00-04:00' }, { store: 'Bean Example' }],
+    mail_room: [{ carrier: 'UPS', delivered: '2026-03-10T14:10:00-04:00' }, {}], mailbox: [{}],
     late: [{ name: 'Screw kit', days_late: 4 }], on_way: [{ name: 'Lamp' }] }), MORNING);
-  eq(p.count, 4); eq(p.big, '4');
+  same([p.count, p.sure, p.big, p.label], [5, 2, '2', 'waiting at the front desk']);      // 2, not 5
   same(p.groups.map((g) => g.key), ['desk', 'room', 'box', 'late', 'way']);
-  same(p.groups.slice(0, 3).flatMap((g) => g.items.map((i) => i.name)), ['Boots', 'Bean Example package', 'UPS package', 'Package']);
+  same(p.groups.slice(0, 3).flatMap((g) => g.items.map((i) => i.name)), ['Boots', 'Bean Example package', 'UPS package', 'Package', 'Package']);
   eq(p.groups[0].items[0].note, 'since 8:05 AM');
+  same(p.groups[1].items.map((i) => i.note), ['delivered Tue 2:10 PM · not logged', 'not logged']);   // the row says it when the number does not
+  const box = W.pickup(pk({ mailbox: [{ name: 'Letter', delivered: '2026-03-10T13:30:00-04:00' }] }), MORNING);
+  same([box.big, box.label, box.sure, box.groups[0].items[0].note], ['1', 'in your mailbox', 0, 'delivered Tue 1:30 PM']);
 });
 test('pickup: nothing waiting', () => {
   const p = W.pickup(pk(), MORNING);
@@ -212,7 +217,9 @@ test('pickup: desk unreachable', () => {
   eq(old(91), 'deskdown'); eq(old(90), 'ok');
   same(W.pickup(pk({ desk: null, mail: null }), MORNING).notes, ['Front desk could not be reached', 'Order emails could not be read']);
   const some = W.pickup(pk({ desk: { ok: false }, mailbox: [{ name: 'Letter' }] }), MORNING);
-  same([some.state, some.big, some.label], ['deskdown', '1', 'to pick up downstairs']);
+  same([some.state, some.big, some.label], ['deskdown', '1', 'in your mailbox']);
+  const room = W.pickup(pk({ desk: { ok: false }, mail_room: [{ name: 'Tea' }] }), MORNING);      // the desk's list is unknown: do not claim "not logged"
+  same([room.state, room.big, room.label], ['deskdown', '1', 'delivered, ask at the desk']);
 });
 test('pickup: off without packages', () => {
   for (const none of [undefined, null, { error: 'x' }, {}]) same(W.pickup(none, MORNING), { state: 'off', count: 0, groups: [] });

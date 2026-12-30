@@ -107,19 +107,27 @@
       sub: last ? `Last boat ${last}` : '', last, asleep: false };
   }
 
-  /* packages: ONE number first, what to pick up downstairs (front desk + mail room + mailbox) */
+  /* packages: ONE number first, and it never adds up two kinds of knowing (the phone's rule, 2026-12-30). What the
+     front desk's own list holds comes first. Only when that is empty does the number speak of the mail room (a store
+     says it delivered, the desk has not logged it) and says so; then the mailbox. `count` stays everything that may be
+     downstairs: the parcel in the picture. */
   const pkName = (p) => p.name || `${p.store || p.carrier || ''} package`.trim().replace(/^p/, 'P');
   function pickup(pk, now, staleMin) {
     if (!pk || pk.error || !Array.isArray(pk.waiting)) return { state: 'off', count: 0, groups: [] };
     const stale = (s) => !s || !s.ok || !s.checked || +new Date(now) - +new Date(s.checked) > (staleMin || 90) * 6e4;
     const deskDown = stale(pk.desk), mailDown = stale(pk.mail);
     const room = pk.mail_room || [], box = pk.mailbox || [], late = pk.late || [], way = pk.on_way || [];
-    const count = pk.waiting.length + room.length + box.length;
+    const nDesk = pk.waiting.length, count = nDesk + room.length + box.length;
+    const head = nDesk ? [nDesk, 'waiting at the', 'front desk']
+      : room.length ? [room.length, ...(deskDown ? ['delivered,', 'ask at the desk'] : ['in the mail room,', 'not logged yet'])]
+      : box.length ? [box.length, 'in your', 'mailbox']
+      : deskDown ? ['?', 'ask at', 'the desk'] : [0, 'nothing to', 'pick up'];
     const groups = [];
     const add = (key, label, flag, items) => { if (items.length) groups.push({ key, label, flag, items }); };
     add('desk', 'Front desk', true, pk.waiting.map((p) => ({ name: pkName(p), note: p.since ? `since ${dayTime(p.since, now)}` : '' })));
-    add('room', 'Mail room', true, room.map((p) => ({ name: pkName(p), note: p.delivered ? `came ${dayTime(p.delivered, now)}` : '' })));
-    add('box', 'Mailbox', true, box.map((p) => ({ name: pkName(p), note: p.delivered ? `came ${dayTime(p.delivered, now)}` : '' })));
+    const unsure = nDesk ? 'not logged' : '';       // under a front desk number the row itself must say it
+    add('room', 'Mail room', true, room.map((p) => ({ name: pkName(p), note: [p.delivered ? `delivered ${dayTime(p.delivered, now)}` : '', unsure].filter(Boolean).join(' · ') })));
+    add('box', 'Mailbox', true, box.map((p) => ({ name: pkName(p), note: p.delivered ? `delivered ${dayTime(p.delivered, now)}` : '' })));
     add('late', 'Late', false, [...late].sort((a, b) => (b.days_late || 0) - (a.days_late || 0))
       .map((p) => ({ name: pkName(p), note: p.days_late ? `${plural(p.days_late, 'day')} late` : 'late' })));
     add('way', 'On the way', false, [...way].sort((a, b) => (a.due || '9').localeCompare(b.due || '9'))
@@ -127,9 +135,8 @@
     const notes = [];
     if (deskDown) notes.push(pk.desk && pk.desk.checked ? `Front desk could not be reached since ${dayTime(pk.desk.checked, now)}` : 'Front desk could not be reached');
     if (mailDown) notes.push('Order emails could not be read');
-    return { state: deskDown ? 'deskdown' : 'ok', count, groups, notes, deskRead: !deskDown ? clock(pk.desk.checked) : '',
-      label: deskDown && !count ? 'ask at the desk' : count ? 'to pick up downstairs' : 'nothing to pick up',
-      big: deskDown && !count ? '?' : String(count) };
+    return { state: deskDown ? 'deskdown' : 'ok', count, sure: nDesk, groups, notes, deskRead: !deskDown ? clock(pk.desk.checked) : '',
+      label: head.slice(1).join(' '), lines: head.slice(1), big: String(head[0]) };
   }
 
   /* Citi Bike: flag 2 or fewer bikes, 2 or fewer e-bikes, a full or nearly full dock */

@@ -190,7 +190,7 @@
     if (p.state === 'off') return put('pkg', '<div class="k">Packages</div><div class="quiet">No package list</div>'), p;
     const has = p.count > 0 || p.state === 'deskdown';
     put('pkg', `<div class="k">Packages${p.deskRead ? `<span>desk read ${esc(p.deskRead)}</span>` : ''}</div>` +
-      `<div class="phead${has ? ' has' : ''}"><span class="pn">${esc(p.big)}</span><span class="pl">${TAKE >= 2 ? esc(p.label.replace(' downstairs', '')) : esc(p.label).replace(/ (downstairs|pick up|the desk)$/, '<br>$1')}</span></div>` +
+      `<div class="phead${has ? ' has' : ''}"><span class="pn">${esc(p.big)}</span><span class="pl">${p.lines.map(esc).join(TAKE >= 2 && p.label.length <= 18 ? ' ' : '<br>')}</span></div>` +
       p.notes.map((t) => `<div class="pe warn">${esc(t)}</div>`).join('') +
       p.groups.map((g) => `<div class="ps${g.flag ? ' flag' : ''}"><div class="pk">${esc(g.label)}</div><div>${g.items.map((i) => `<div class="pi">${esc(i.name)}${i.note ? ` <i>${esc(i.note)}</i>` : ''}</div>`).join('')}</div></div>`).join('') +
       (!p.groups.length && !p.notes.length ? '<div class="pe">Nothing on the way.</div>' : ''));
