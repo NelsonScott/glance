@@ -144,7 +144,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .pe{font-size:24px;color:var(--qdim);font-weight:500;line-height:1.3;padding:8px 0;border-top:1.5px solid var(--qrule)}
 .pe.warn{color:var(--amber);font-weight:600}
 .br{display:grid;grid-template-columns:1fr 76px 110px 84px;align-items:center;padding:9px 0;border-top:1.5px solid var(--qrule)}
-.br.bh{border:0;padding:0 0 6px;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:var(--qdim);font-weight:600;text-align:right}
+/* display and the rest are said again here: the leave-by board's .bh further down is a flex row and would win over .br */
+.br.bh{display:grid;gap:0;justify-content:normal;align-items:center;border:0;padding:0 0 6px;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:var(--qdim);font-weight:600;text-align:right}
 .bn{font-size:26px;font-weight:650;line-height:1.2}
 .bn i{display:block;font-size:23px;font-weight:500} .bn em{font-style:normal;color:var(--amber);font-weight:650}
 .bv{font-size:60px;font-weight:460;text-align:right;line-height:1}
