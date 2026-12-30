@@ -54,16 +54,19 @@
     const c = blend(set.clear), o = blend(set.overcast), k = s.cloud >= 1 ? 1 : s.cloud * 0.35;
     const p = { sky: c.sky.map((x, i) => mix(x, o.sky[i], k)), hi: mix(c.hi, o.hi, k), lo: mix(c.lo, o.lo, k), far: mix(c.far, o.far, k), near: mix(c.near, o.near, k),
       riv: c.riv.map((x, i) => mix(x, o.riv[i], k)) };
+    if (s.phase === 'dawn' && s.cloud < 1) { p.sky[2] = mix(p.sky[2], '#b9a3c4', 0.55); p.sky[3] = mix(p.sky[3], '#f0c9c4', 0.6); p.hi = mix(p.hi, '#f4d3d8', 0.5); p.riv[0] = mix(p.riv[0], '#a99ab8', 0.5); }   // the sun comes up behind us: the west is pink, not orange
     if (s.kind === 'rain') { const d = L > 0.5 ? '#2a3038' : '#05060a', a = 0.22; p.sky = p.sky.map((x) => mix(x, d, a)); p.riv = p.riv.map((x) => mix(x, d, a)); p.far = mix(p.far, d, a); }
     if (s.kind === 'fog') { const g = mix('#16181e', '#b9bcbf', L), a = 0.62; p.sky = p.sky.map((x) => mix(x, g, a)); p.riv = p.riv.map((x) => mix(x, g, a * 0.8)); p.far = mix(p.far, g, 0.8); p.near = mix(p.near, g, 0.45); }
-    const day = L >= 0.6, night = 1 - Math.min(1, L / 0.5);            // night: 1 in the dark, 0 from half light on
+    const day = L >= 0.6, night = 1 - Math.min(1, L / 0.5), twi = L > 0.25 && L < 0.85;   // twilight: the sky is neither dark nor light, so the type gets a stronger halo            // night: 1 in the dark, 0 from half light on
     return Object.assign(p, { day, night, light: L, kind: s.kind, theme: KEYS[theme] ? theme : 'river',
       farO: s.kind === 'snow' ? 0.6 : s.kind === 'fog' ? 0.5 : 1, nearO: s.kind === 'snow' ? 0.8 : s.kind === 'fog' ? 0.7 : 1,
       quay: mix('#06070c', '#161b22', L), quay2: mix('#0b0d14', '#1d232c', L), rail: mix('#040508', '#12161c', L),
       win: theme === 'poster' ? '#f0b04a' : '#f3c877', winO: 0.75 * night, refl: lerp(0.10, 0.55, night),
-      ink: day ? '#0d1218' : '#e9dfcd', dim: day ? '#27303a' : '#aaa091', faint: day ? '#3c4651' : '#7d766c',
-      shadow: day ? 'rgba(255,255,255,.4)' : 'rgba(0,0,0,.6)', rule: day ? 'rgba(13,18,24,.22)' : 'rgba(233,223,205,.16)',
-      plate: day ? 'rgba(190,196,202,.82)' : 'rgba(14,15,26,.72)', halo: day ? '#ffffff' : '#d9c7b0', haloO: day ? 0.55 : 0.2 });
+      ink: day ? '#0d1218' : '#e9dfcd', dim: day ? '#27303a' : twi ? '#d6ccba' : '#aaa091', faint: day ? '#3c4651' : '#7d766c', twi,
+      shadow: day ? (twi ? 'rgba(255,250,240,.75)' : 'rgba(255,255,255,.4)') : twi ? 'rgba(12,10,26,.9)' : 'rgba(0,0,0,.6)', rule: day ? 'rgba(13,18,24,.22)' : 'rgba(233,223,205,.16)',
+      plate: day ? 'rgba(190,196,202,.82)' : 'rgba(14,15,26,.72)', halo: day ? '#ffffff' : '#d9c7b0', haloO: day ? 0.55 : 0.2 },
+      theme !== 'poster' ? {} : { quay: mix('#0d111f', '#161c2c', L), quay2: mix('#121729', '#1d2436', L), rail: mix('#080b16', '#141a28', L),
+        ink: day ? '#1b2530' : '#e0d3b8', dim: day ? '#3a4856' : twi ? '#d2c8b4' : '#a79f90', faint: day ? '#56636f' : '#7b7568', haloO: day ? 0.45 : 0.12 });
   }
 
   /* ---------- the far shore: Manhattan from the Williamsburg waterfront ---------- */
@@ -155,7 +158,7 @@ ${s.kind === 'fog' ? `<rect y="${HZ - 420}" width="${W}" height="${QY - HZ + 440
     (o.boats || []).forEach((b) => {
       const south = b.dest === 'Wall St';                              // to Wall St the boat comes down from the north (right) and leaves to the left
       if (b.asleep) parts.push(boat(P, PIER + (south ? -120 : 124), QY - 46, south, true));
-      else if (b.mins != null && b.mins <= 24) parts.push(boat(P, PIER + (south ? 1 : -1) * (140 + Math.max(0, b.mins) * 52), HZ + (south ? 86 : 64) + Math.max(0, 12 - b.mins) * 3, south, false));
+      else if (b.mins != null && b.mins <= 24) parts.push(boat(P, PIER + (south ? 1 : -1) * (140 + Math.max(0, b.mins) * (o.lane || 52)), HZ + (south ? 86 : 64) + Math.max(0, 12 - b.mins) * 3, south, false));
     });
     let posts = ''; for (let x = 20; x < W; x += 118) if (Math.abs(x - PIER) > 110) posts += `<rect x="${x}" y="${QY - 34}" width="4" height="38"/>`;
     let cap = ''; if (s.kind === 'snow') { cap = `<path d="M0 ${QY + 3} `; for (let x = 0; x < W + 40; x += 36) cap += `L${x} ${(QY - R.u(3, 9)).toFixed(0)} `; cap += `L${W} ${QY + 3}Z" fill="#f3f5f6"/>`; }
@@ -178,10 +181,10 @@ ${Array.from({ length: n }, (_, i) => parcel(152 + i * 70, P)).join('')}
   /* ---------- what falls ---------- */
   function tile(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c.toDataURL('image/png'); }
   let fallKey = '';
-  function fall(el, s) {
-    const key = s.falls ? `${s.falls}-${s.heavy}-${s.light >= 0.6}` : '';
+  function fall(el, s, fps) {
+    const key = s.falls ? `${s.falls}-${s.heavy}-${s.light >= 0.6}-${fps}` : '';
     if (key === fallKey) return; fallKey = key;
-    el.innerHTML = ''; if (!s.falls) return;
+    el.innerHTML = ''; if (!s.falls) { clearInterval(fallTimer); return; }
     const R = rng(21), day = s.light >= 0.6, layers = [];
     if (s.falls === 'snow') {
       const flakes = (n, sizes, a0, a1, soft) => (g) => { for (let i = 0; i < n; i++) { const r = R.pick(sizes); g.globalAlpha = R.u(a0, a1); g.fillStyle = '#fff';
@@ -197,14 +200,24 @@ ${Array.from({ length: n }, (_, i) => parcel(152 + i * 70, P)).join('')}
       layers.push([512, 1024, streaks(Math.round(60 * k), 30, 0.5), -256, 1.15]);
       layers.push([512, 1024, streaks(Math.round(34 * k), 44, 0.6), -256, 0.8]);
     }
+    const moving = [];
     layers.forEach(([w, h, draw, dx, secs], i) => {
       const d = document.createElement('div');
-      d.style.cssText = `position:absolute;left:0;top:${-h}px;width:${W - dx}px;height:${QY + h}px;background:url(${tile(w, h, draw)}) 0 0/${w}px ${h}px;will-change:transform;` +
-        `animation:rv-fall-${i} ${secs}s linear infinite`;
-      const st = document.createElement('style'); st.textContent = `@keyframes rv-fall-${i}{to{transform:translate3d(${dx}px,${h}px,0)}}`;
-      el.appendChild(st); el.appendChild(d);
+      d.style.cssText = `position:absolute;left:0;top:${-h}px;width:${W - dx}px;height:${QY + h}px;background:url(${tile(w, h, draw)}) 0 0/${w}px ${h}px;will-change:transform;`;
+      if (!(fps > 0)) {                                                 // every frame, by the compositor: smoothest, and on a software renderer a whole core
+        d.style.animation = `rv-fall-${i} ${secs}s linear infinite`;
+        const st = document.createElement('style'); st.textContent = `@keyframes rv-fall-${i}{to{transform:translate3d(${dx}px,${h}px,0)}}`; el.appendChild(st);
+      } else moving.push({ d, dx, h, secs });
+      el.appendChild(d);
     });
+    clearInterval(fallTimer);
+    if (moving.length) {                                                // a few steps a second: weather does not need more, and the screen is only redrawn that often
+      const step = () => { if (document.hidden) return; const t = performance.now() / 1000;
+        moving.forEach((m) => { const f = (t / m.secs) % 1; m.d.style.transform = `translate3d(${(m.dx * f).toFixed(1)}px,${(m.h * f).toFixed(1)}px,0)`; }); };
+      step(); fallTimer = setInterval(step, 1000 / fps);
+    }
   }
+  let fallTimer = 0;
 
   /* small drawn symbols for the text blocks */
   function wicon(c, size) {

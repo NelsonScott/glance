@@ -19,6 +19,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .num,.clock,.temp,.lt,.n,.pn,.ft,.bv,.fbig{font-family:var(--serif);font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-variant-numeric:lining-nums tabular-nums}
 .k{font-size:27px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .skytext{text-shadow:0 0 22px var(--shadow)}
+#stage.twi .skytext{text-shadow:0 0 26px var(--shadow),0 0 9px var(--shadow)}
 .quiet{font-size:30px;font-weight:500;color:var(--dim)}
 
 /* the camera: a round window hung in the sky, moon by night and sun by day */
@@ -55,6 +56,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .fx{font-size:27px;font-weight:600;white-space:nowrap}
 .fp{font-size:25px;font-weight:700;color:var(--wet)}
 .fd.wet .fx{color:var(--wet)}
+#wx.tight .wd{min-width:0} #wx.tight .wnow{gap:22px} #wx.tight .fc{gap:10px;margin-left:8px;padding-left:26px} #wx.tight .fd{width:150px} #wx.tight .fx{white-space:normal;line-height:1.1;font-size:25px}
+#wx.tighter .desc{font-size:54px} #wx.tighter .temp{font-size:170px}
 .fine{font-size:26px;color:var(--dim);margin-top:14px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
 
 /* centre: leaving */
@@ -81,7 +84,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .ev.near .lrow.loud .lmode{flex-direction:column;align-items:flex-start;gap:14px;font-size:60px}
 .ev.near .lrow.loud .lmode .chip{margin:0;font-size:36px;padding:10px 22px}
 .lmode .mi{display:inline-flex;align-items:center;gap:14px}
-.ev.near .lrow.loud.u-soon .lt{color:var(--soonbig)}
+.ev.near .lrow.loud.u-soon .lt{color:var(--soonloud)}
+.ev.near .lrow.loud .ld{white-space:normal;max-width:400px;line-height:1.2;margin-top:8px}
 .ev.near .lrow:not(.loud){height:78px} .ev.near .lrow:not(.loud) .lt{font-size:80px;width:210px} .ev.near .lrow:not(.loud) .lmode{font-size:40px}
 .ev.near .lrow:not(.loud) .ld{display:none}
 #stage.near .clock{font-size:230px}
@@ -102,6 +106,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .dep.fer{margin-top:18px;gap:26px}
 .fbul{flex:none;width:112px;display:flex;justify-content:center;color:var(--ink)}
 #deps.go .fbul{width:88px}
+#stage.near .dep.fer .k.gen{display:none}
 .fl{display:flex;gap:34px;align-items:baseline;white-space:nowrap;font-size:34px;font-weight:600}
 .fl i{font-style:normal;color:var(--dim);font-weight:550;margin-right:10px}
 .fl b{font-family:var(--serif);font-size:54px;font-weight:480;letter-spacing:-.01em}
@@ -159,7 +164,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .pd i{display:block;font-size:21px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;line-height:26px;color:#f0a08c}
 .pt{min-width:0}
 .p1{display:flex;align-items:baseline;column-gap:12px;flex-wrap:wrap;line-height:36px}
-.p1 svg{flex:none;color:var(--amber);align-self:center}
+.p1 svg{color:var(--amber);vertical-align:-3px;margin-right:10px}
 .ptt{font-size:30px;font-weight:650}
 .pv{font-size:24px;color:var(--qdim);font-weight:500;white-space:nowrap}
 .p2{display:flex;align-items:baseline;gap:14px;font-size:25px;color:var(--qdim);font-weight:500;line-height:30px}
@@ -172,4 +177,115 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .col.fit1 .ptt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .col.fit2 .pv{display:none} .col.fit2 .pick{padding:3px 0} .col.fit2 .ps{padding:3px 0} .col.fit2 .pi{font-size:25px}
 .col.fit3 .p2{display:none} .col.fit3 .pi i{display:none}
+.ps>div{min-width:0} .col.fit4 .pi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .more{color:var(--qdim)} .pick.more{display:block;font-size:26px}
 #strip{display:none}
+
+/* ================= takes 2 and 3: Poster's colours ================= */
+#stage.take2,#stage.take3{--amber:#f0b04a;--qink:#f0e6d2;--qdim:#a9a392;--qfaint:#6d6a63;--qrule:rgba(240,230,210,.13);--teal-b:#17524f;--cream:#f0e6d2;--mustard:#f0b04a;--coral:#ff7a55}
+.take2.night .clock,.take3 .clock{color:var(--mustard)}
+.take2 #mid,.take3 #mid{top:54px}
+/* the leave-by board */
+.board{background:var(--teal-b);color:var(--cream);padding:20px 30px 16px;box-shadow:inset 0 0 0 3px var(--teal-b),inset 0 0 0 5px rgba(240,230,210,.45),0 14px 40px rgba(0,0,0,.28);text-shadow:none}
+.bh{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.bt{font-family:var(--serif);font-size:64px;font-weight:520;line-height:1.05;font-variation-settings:"opsz" 96,"SOFT" 40;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.bw{font-size:40px;font-weight:700;flex:none;white-space:nowrap}
+.bs{font-size:32px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bcs{display:flex;margin-top:14px}
+.bc{flex:1;min-width:0;padding:0 22px;border-left:2px solid rgba(240,230,210,.3)} .bc:first-child{padding-left:0;border-left:0}
+.bm{display:flex;align-items:center;gap:10px;font-size:36px;font-weight:700;white-space:nowrap} .bm svg{flex:none}
+.bnum{font-family:var(--serif);font-size:104px;line-height:1;font-weight:520;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:lining-nums tabular-nums;font-variation-settings:"opsz" 144,"SOFT" 30}
+.bchip{font-size:24px;font-weight:500;margin-top:2px;white-space:nowrap;opacity:.8} .bchip b{font-weight:700;font-size:27px}
+.board.go .bchip{opacity:1}
+.bc.u-soon .bnum,.bc.u-soon .bchip b{color:#ffc83d} .bc.u-now .bnum,.bc.u-now .bchip b{color:var(--coral)} .bc.u-late{opacity:.45} .bc.u-late .bnum{text-decoration:line-through;text-decoration-thickness:5px}
+.bf{font-size:23px;font-weight:500;opacity:.7;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board.empty .bt{font-size:54px;opacity:.85}
+.board.go .bt{font-size:58px} .board.go .bw{font-size:34px}
+/* near: the way you must take now fills the board */
+.board.near .bcs{flex-wrap:wrap}
+.board.near .bc.loud{flex:0 0 100%;display:grid;grid-template-columns:auto 1fr;column-gap:30px;align-items:center;padding:0 0 10px;border:0;border-bottom:2px solid rgba(240,230,210,.3);margin-bottom:12px}
+.board.near .bc.loud .bnum{grid-row:1/3;font-size:280px;line-height:.92;letter-spacing:-.035em}
+.board.near .bc.loud .bm{font-size:60px;align-self:end}
+.board.near .bc.loud .bchip{font-size:28px;align-self:start} .board.near .bc.loud .bchip b{display:block;font-size:46px} .board.near .bc.loud .bchip u{display:none}
+.bchip u{text-decoration:none}
+.board.go:not(.near) .bchip b{display:block} .board.go:not(.near) .bchip u{display:none}
+.board.near .bc:not(.loud){padding-left:0;border-left:0} .board.near .bc:not(.loud) .bnum{font-size:80px} .board.near .bc:not(.loud) .bm{font-size:32px}
+.board.near .bc:not(.loud) + .bc:not(.loud){padding-left:22px;border-left:2px solid rgba(240,230,210,.3)}
+.board.near .bf{display:none}
+.take2 #deps{margin-top:22px;padding-top:0;border:0}
+.take2 .alert{background:var(--plate)}
+/* the "to pick up" block */
+.take2 #quay,.take3 #quay{top:1136px}
+.take2 .phead,.take3 .phead{margin:-4px 0 10px;gap:16px}
+.take2 .phead.has .pn,.take2 .phead.has .pl,.take3 .phead.has .pn,.take3 .phead.has .pl{color:var(--mustard)}
+.take2 .pl,.take3 .pl{font-size:50px;font-weight:700}
+.take2 .pn,.take3 .pn{font-size:96px}
+.take2 .ps,.take3 .ps{border:0;background:#1e2536;margin-top:6px;padding:8px 16px;grid-template-columns:150px 1fr}
+.take2 .ps.flag,.take3 .ps.flag{background:#e9b34a;color:#1a1206}
+.take2 .ps.flag .pk,.take3 .ps.flag .pk{color:#1a1206} .take2 .ps.flag .pi i,.take3 .ps.flag .pi i{color:#4a3a14}
+.take2 .pe,.take3 .pe{border:0}
+.take2 .pe.warn,.take3 .pe.warn{background:#3a2a12;padding:8px 16px;margin-top:6px}
+.take2 .marquee span,.take3 .marquee span,.take2 .rt.good,.take2 .cr .lab,.take2 .pd i{color:var(--coral)}
+
+/* ================= take 3: the bolder mix ================= */
+.take3{font-family:"Overpass","Instrument Sans",sans-serif}
+.take3 .temp,.take3 .lt,.take3 .n,.take3 .pn,.take3 .ft,.take3 .bv,.take3 .fbig,.take3 .bnum,.take3 .bt,.take3 .desc,.take3 .date,.take3 .fn{font-variation-settings:normal;font-weight:800;letter-spacing:-.01em}
+.take3 .clock{font-family:"Alfa Slab One",serif;font-weight:400;font-size:330px;letter-spacing:-.01em;text-shadow:7px 7px 0 #1a1206;margin-left:-6px}
+.take3 .clock small{font-size:92px;margin-left:16px}
+.take3.near .clock{font-size:230px}
+.take3 .date{font-size:58px;font-weight:700} .take3 .desc{font-size:64px} .take3 .temp{font-size:190px;font-weight:800}
+.take3 .ft{font-size:48px;font-weight:700} .take3 .bv{font-size:52px;font-weight:700}
+.take3 .fc{gap:12px;margin-left:30px;padding-left:32px} .take3 .fd{width:160px} .take3 .fx{font-size:25px}
+.take3 .skytext{text-shadow:none}
+.take3 .bt{font-size:62px} .take3 .bnum{font-size:112px;letter-spacing:-.02em} .take3 .board.near .bc.loud .bnum{font-size:236px} .take3 .board.go .bt{font-size:50px} .take3 .board.near .bc.loud .bm{font-size:52px} .take3 .board.near .bc.loud .bchip b{font-size:40px}
+.take3 #mid{left:1440px;width:820px}
+.take3 #quay{bottom:138px;grid-template-columns:500px 480px 420px 1fr;column-gap:38px}
+.take3 .br{grid-template-columns:1fr 84px 112px 88px}
+.take2 .col.fit2 .ps,.take3 .col.fit2 .ps{padding:3px 16px}
+.take3 .pn{font-size:92px}
+/* Nitehawk as a lit marquee */
+.take3 #films{background:#f0e6d2;color:#1a1206;padding:0 0 4px;border-bottom:8px dotted #ff7049;align-self:start}
+.take3 .marquee{background:#12172a;margin:0;padding:6px 16px 8px;justify-content:space-between;border-bottom:5px solid #ff7049}
+.take3 .marquee span{font-family:"Abril Fatface",serif;font-style:italic;font-size:46px;letter-spacing:0;text-transform:none;color:#ff7049;line-height:1}
+.take3 .marquee em{color:#f0e6d2;font-size:32px;font-weight:700;letter-spacing:.02em;text-transform:none}
+.take3 .film{padding:5px 16px 6px;border-top:2px solid rgba(26,18,6,.16)} .take3 .film:first-of-type{border-top:0}
+.take3 .fn{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:36px;letter-spacing:.01em;line-height:1.15}
+.take3 .rt{font-size:30px;font-weight:800} .take3 .rt.good,.take3 .rt.bad{color:#1a1206}
+.take3 .fs{font-size:28px;font-weight:700;gap:26px} .take3 .fs .so{color:#8a7f6c}
+.take3 .cr{border-top:2px solid rgba(26,18,6,.16);padding:6px 16px 4px;margin:0;font-size:23px} .take3 .cr i,.take3 .cr.warn{color:#5c5343} .take3 .cr .lab{color:#c8371b}
+.take3 #films .quiet{color:#5c5343;border:0;padding:12px 16px}
+/* the week as tiles */
+.take3 #picks .k{overflow:hidden;text-overflow:ellipsis} .take3 #picks .k .ann{color:var(--mustard);font-weight:600;font-size:25px;margin-left:26px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px;height:calc(100% - 46px)}
+.tile{position:relative;min-height:0;overflow:hidden;padding:10px 16px 10px;background:var(--tc,#3b3358);color:#fff4dd;display:flex;flex-direction:column}
+.th{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--mustard);padding-bottom:2px;white-space:nowrap;color:var(--mustard)}
+.th b{font-size:36px;font-weight:800;letter-spacing:.02em} .th span{font-size:27px;font-weight:700} .th em{margin-left:auto;font-style:normal;font-size:29px;font-weight:700;color:#fff4dd}
+.tt{font-size:36px;line-height:1.1;margin-top:8px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.tile.f0 .tt{font-family:"Alfa Slab One",serif;font-size:32px;line-height:1.14} .tile.f1 .tt{font-family:"Abril Fatface",serif;font-size:38px} .tile.f2 .tt{font-family:"Anton",sans-serif;font-size:40px;letter-spacing:.01em}
+.tile.long .tt{font-size:27px;-webkit-line-clamp:3} .tile.long.f0 .tt{font-size:24px}
+.tv{margin-top:auto;padding-top:6px;font-size:25px;font-weight:700;color:var(--mustard);white-space:nowrap;display:flex;gap:10px;align-items:center}
+.tv span{overflow:hidden;text-overflow:ellipsis;min-width:0} .tv em{margin-left:auto;flex:none;font-style:normal;background:var(--mustard);color:#1a1206;font-size:20px;font-weight:800;padding:1px 10px 0;text-transform:uppercase;letter-spacing:.03em}
+.take3.night .tile{--tc:#3b3358} .take3.day .tile{--tc:#4b3b8f}
+.take3.night .d-MON{--tc:#1f5a3f} .take3.night .d-TUE{--tc:#3b3358} .take3.night .d-WED{--tc:#6b2a20} .take3.night .d-THU{--tc:#123e5a} .take3.night .d-FRI{--tc:#6a5518} .take3.night .d-SAT{--tc:#7a4520} .take3.night .d-SUN{--tc:#5a2150}
+.take3.day .d-MON{--tc:#1f7a4d} .take3.day .d-TUE{--tc:#4b3b8f} .take3.day .d-WED{--tc:#d2452a} .take3.day .d-THU{--tc:#0f5a82} .take3.day .d-FRI{--tc:#f0b632} .take3.day .d-SAT{--tc:#d9702a} .take3.day .d-SUN{--tc:#a3246b}
+.take3.day .d-FRI{color:#1a1206} .take3.day .d-FRI .th,.take3.day .d-FRI .tv{color:#1a1206;border-color:#1a1206} .take3.day .d-FRI .th em{color:#1a1206} .take3.day .d-FRI .tv em{background:#1a1206;color:#f0b632}
+/* ferries written on the water */
+.take3 .ferry{display:block;top:896px} .take3 .ferry .k{font-size:34px;letter-spacing:.02em;text-transform:none;font-weight:700;color:var(--ink)}
+.take3 .fbig{font-size:84px;font-weight:800} .take3 .ftimes{font-size:34px;font-weight:600;gap:18px} .take3 .fsub{font-size:27px}
+/* the train strip */
+.take3 #strip{display:flex;position:absolute;left:0;right:0;bottom:0;height:118px;background:#0b0d10;color:#f0e6d2;align-items:stretch;border-top:4px solid #2a2f3c}
+.sl{display:flex;align-items:center;gap:22px;padding:0 34px 0 118px;flex:none}
+.take3 .bullet{width:84px;height:84px;font-size:58px;box-shadow:none}
+.sn{display:flex;align-items:baseline;gap:10px} .sn b{font-size:100px;font-weight:800;line-height:1;letter-spacing:-.02em} .sn i{font-style:normal;font-size:40px;font-weight:700}
+.sm{font-size:30px;font-weight:700;line-height:1.25;white-space:nowrap} .sm div:first-child{font-size:25px;font-weight:600;color:#a9a392}
+.sa{display:flex;align-items:center;gap:14px;flex:none;max-width:640px;padding:0 24px;font-size:25px;font-weight:700;line-height:1.2}
+.sa span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.sa.mine{background:#ffc83d;color:#1a1206} .sa.other{color:#a9a392;font-weight:500;font-size:22px;max-width:520px} .sa svg{flex:none}
+.track{position:relative;flex:1;min-width:0;overflow:hidden;background:#0b0d10;border-left:0}
+.track:before{content:"";position:absolute;left:0;right:0;bottom:8px;height:5px;background:repeating-linear-gradient(90deg,#3a3f4b 0 26px,transparent 26px 34px)}
+.track:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--mustard)}
+.post{position:absolute;left:52px;top:0;bottom:0;width:6px;background:var(--mustard)}
+.tick{position:absolute;top:4px;height:14px;width:2px;background:#6d6a63;left:calc(56px + (100% - 300px) * var(--m) / 30)} .tick u{position:absolute;left:8px;top:-2px;font-size:19px;text-decoration:none;font-style:normal;color:#6d6a63;font-weight:600}
+.car{position:absolute;bottom:14px;height:74px;width:226px;left:calc(58px + (100% - 300px) * var(--m) / 30);background:#8b9099;color:#0b0d10;border-radius:18px 10px 4px 4px;padding:6px 0 0 18px;font-size:30px;font-weight:700;white-space:nowrap;box-shadow:-4px 0 0 #0b0d10}
+.car b{font-size:54px;font-weight:800;letter-spacing:-.02em} .car.next{background:var(--mustard)}
+.car span{position:absolute;right:12px;top:16px;width:44px;height:24px;background:repeating-linear-gradient(90deg,#fff3cf 0 18px,transparent 18px 26px)}
+.take3 #dim{z-index:5}
