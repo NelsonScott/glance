@@ -1,0 +1,175 @@
+/* The river window. One stage of 3072 x 1728, scaled to the screen by river.js.
+   Colours that follow the sky come in as variables set on #stage (see palette() in scene.js). */
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces.ttf");font-weight:100 900;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans.ttf");font-weight:400 700;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:"Overpass";src:url("fonts/overpass.woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Alfa Slab One";src:url("fonts/alfa.woff2");font-display:block}
+@font-face{font-family:"Anton";src:url("fonts/anton.woff2");font-display:block}
+@font-face{font-family:"Abril Fatface";src:url("fonts/abril.woff2");font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:3072px;height:1728px;margin:-864px 0 0 -1536px;overflow:hidden;transition:transform 30s ease-in-out;
+  font-family:"Instrument Sans","Red Hat Text",sans-serif;color:var(--ink);font-variant-numeric:lining-nums;
+  --qink:#e6dccb;--qdim:#a39a8c;--qfaint:#6f695f;--amber:#f2b450;--coral:#ff7a66;--teal:#9fd0c4;--qrule:rgba(230,220,203,.12);
+  --serif:"Fraunces",serif;--now:#ff6a55;--now-ink:#1d0703;--soon:#f2b450;--soon-ink:#1b1200;--okchip:rgba(233,223,205,.13)}
+#stage.day{--now:#b3221a;--now-ink:#fff6ef;--soon:#f0b23e;--okchip:rgba(13,18,24,.14)}
+.layer,.layer svg{position:absolute;left:0;top:0;width:3072px;height:1728px}
+#fall{position:absolute;left:0;top:0;width:3072px;height:1114px;overflow:hidden;pointer-events:none}
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 20s linear}
+.num,.clock,.temp,.lt,.n,.pn,.ft,.bv,.fbig{font-family:var(--serif);font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 0;font-variant-numeric:lining-nums tabular-nums}
+.k{font-size:27px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.skytext{text-shadow:0 0 22px var(--shadow)}
+.quiet{font-size:30px;font-weight:500;color:var(--dim)}
+
+/* the camera: a round window hung in the sky, moon by night and sun by day */
+#disc{position:absolute;left:0;top:0;width:524px;height:524px}
+#disc.placed{transition:transform 60s linear}
+#disc .halo{position:absolute;inset:-144px;border-radius:50%;background:radial-gradient(closest-side,var(--halo) 0,var(--halo) 64%,transparent 100%);opacity:var(--halo-o)}
+#disc .lens{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--far);box-shadow:0 0 0 2px var(--lensring)}
+#disc iframe,#disc img{position:absolute;border:0;pointer-events:none;display:none}
+#disc .shade{position:absolute;inset:0;background:#070a14;opacity:var(--disc-dim,0)}
+#disc.placed .shade{transition:opacity 20s linear}
+#camcap{position:absolute;left:-60px;top:-60px;width:644px;height:644px}
+#camcap text{font:600 27px "Instrument Sans";letter-spacing:.2em;fill:var(--ink);opacity:.8}
+
+/* left: the hour and the weather */
+#left{position:absolute;left:118px;top:62px;width:1230px}
+.greet{font-size:34px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.greet .stale{letter-spacing:.04em;text-transform:none;font-weight:500;font-size:30px;opacity:.85}
+.clock{font-size:340px;line-height:.86;font-weight:340;letter-spacing:-.035em;margin:10px 0 0 -16px;white-space:nowrap;transition:font-size 2s ease}
+.clock small{font-size:84px;font-weight:420;letter-spacing:.02em;margin-left:22px}
+.date{font-family:var(--serif);font-size:62px;font-weight:380;margin-top:16px;font-variation-settings:"opsz" 72,"SOFT" 60}
+#wx{margin-top:30px}
+.wnow{display:flex;align-items:center;gap:30px;white-space:nowrap}
+.wd{min-width:330px}
+.temp{font-size:196px;line-height:.9;font-weight:400;letter-spacing:-.03em}
+.desc{font-family:var(--serif);font-size:68px;font-weight:420;line-height:1;font-variation-settings:"opsz" 72,"SOFT" 60}
+.feels{font-size:40px;font-weight:600;margin-top:12px}
+.hl{font-size:32px;color:var(--dim);margin-top:4px;font-weight:500}
+.fc{display:flex;gap:22px;margin-left:36px;padding-left:40px;border-left:2px solid var(--rule)}
+.fd{width:168px}
+.fw{font-size:27px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.fd svg{display:block;margin:6px 0 0 -6px}
+.ft{font-size:52px;font-weight:460;line-height:1.05}
+.ft span{font-size:34px;color:var(--dim);margin-left:8px}
+.fx{font-size:27px;font-weight:600;white-space:nowrap}
+.fp{font-size:25px;font-weight:700;color:var(--wet)}
+.fd.wet .fx{color:var(--wet)}
+.fine{font-size:26px;color:var(--dim);margin-top:14px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+
+/* centre: leaving */
+#mid{position:absolute;left:1400px;top:62px;width:820px}
+.evt{font-family:var(--serif);font-weight:440;line-height:1.04;font-variation-settings:"opsz" 96,"SOFT" 60;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.ev.calm .evt{font-size:66px;margin-top:10px}
+.ev.calm .evp{font-size:34px;font-weight:600;margin:8px 0 12px}
+.cm{display:flex;align-items:center;gap:12px;font-size:30px;color:var(--dim);line-height:1.5;font-weight:500;white-space:nowrap}
+.cm b{color:var(--ink);font-weight:650;min-width:150px}
+.ev.go .evt{font-size:76px;margin-top:6px;-webkit-line-clamp:1}
+.ev.go .evp{font-size:34px;font-weight:600;margin-top:4px;white-space:nowrap}
+.lrows{margin-top:12px}
+.lrow{display:flex;align-items:center;gap:22px;height:108px;border-top:2px solid var(--rule)}
+.lt{font-size:108px;font-weight:480;letter-spacing:-.03em;width:268px;line-height:1;flex:none}
+.lmode{display:flex;align-items:center;gap:14px;font-size:50px;font-weight:650;line-height:1;white-space:nowrap}
+.chip{font-size:27px;font-weight:700;letter-spacing:.03em;padding:8px 16px;border-radius:40px;white-space:nowrap;text-shadow:none;margin-left:6px;background:var(--okchip);color:var(--ink)}
+.u-now .chip{background:var(--now);color:var(--now-ink)} .u-soon .chip{background:var(--soon);color:var(--soon-ink)}
+.u-late{opacity:.5} .u-late .lt{text-decoration:line-through;text-decoration-thickness:4px}
+.ld{font-size:24px;color:var(--dim);font-weight:550;margin-top:2px;white-space:nowrap;overflow:hidden;max-width:520px}
+.u-now .lt{color:var(--now)}
+/* when you must go soon the leave-by time is the loudest thing on the screen, and the clock steps back */
+.ev.near .lrow.loud{height:270px;align-items:center;gap:30px}
+.ev.near .lrow.loud .lt{font-size:316px;width:auto;letter-spacing:-.04em;line-height:.9;font-weight:420}
+.ev.near .lrow.loud .lmode{flex-direction:column;align-items:flex-start;gap:14px;font-size:60px}
+.ev.near .lrow.loud .lmode .chip{margin:0;font-size:36px;padding:10px 22px}
+.lmode .mi{display:inline-flex;align-items:center;gap:14px}
+.ev.near .lrow.loud.u-soon .lt{color:var(--soonbig)}
+.ev.near .lrow:not(.loud){height:78px} .ev.near .lrow:not(.loud) .lt{font-size:80px;width:210px} .ev.near .lrow:not(.loud) .lmode{font-size:40px}
+.ev.near .lrow:not(.loud) .ld{display:none}
+#stage.near .clock{font-size:230px}
+#deps{margin-top:30px}
+#deps.go{margin-top:0;padding-top:16px;border-top:2px solid var(--rule)}
+.dep{display:flex;align-items:center;gap:26px}
+.bullet{flex:none;width:112px;height:112px;border-radius:50%;background:#a7a9ac;box-shadow:0 0 0 var(--bulletring);color:#0b0c10;font-weight:700;font-size:76px;display:flex;align-items:center;justify-content:center;text-shadow:none}
+.tn{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.tn .n{font-size:150px;line-height:.9;font-weight:460;letter-spacing:-.03em}
+.tn .u{font-size:50px;font-weight:650}
+.tn .then{font-size:44px;font-weight:550;color:var(--dim);margin-left:14px}
+#deps.go .bullet{width:88px;height:88px;font-size:60px} #deps.go .tn .n{font-size:108px} #deps.go .tn .u{font-size:40px} #deps.go .tn .then{font-size:36px}
+#deps.go .dep.train .k{display:none}
+.alert{display:flex;gap:12px;align-items:flex-start;font-size:26px;line-height:1.25;color:var(--ink);margin:10px 0 0 124px;padding:8px 16px 9px 14px;border-radius:14px;background:var(--plate);font-weight:600;max-width:690px;text-shadow:none}
+.alert svg{flex:none;margin-top:2px;color:var(--warn)}
+.alert span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.alert.other{font-size:22px;font-weight:500;color:var(--dim);padding:5px 14px 6px 12px} .alert.other span{-webkit-line-clamp:2} .alert.other svg{width:22px;height:22px;color:var(--dim)}
+.dep.fer{margin-top:18px;gap:26px}
+.fbul{flex:none;width:112px;display:flex;justify-content:center;color:var(--ink)}
+#deps.go .fbul{width:88px}
+.fl{display:flex;gap:34px;align-items:baseline;white-space:nowrap;font-size:34px;font-weight:600}
+.fl i{font-style:normal;color:var(--dim);font-weight:550;margin-right:10px}
+.fl b{font-family:var(--serif);font-size:54px;font-weight:480;letter-spacing:-.01em}
+.fl b.soon{color:var(--soonbig)}
+
+/* take-back setting: the ferries written on the water, as first drawn */
+.ferry{position:absolute;top:900px;width:900px;display:none}
+.dep-split .ferry{display:block} .dep-split .dep.fer{display:none}
+.ferry.l{left:118px} .ferry.r{right:118px;text-align:right}
+.ftimes{display:flex;align-items:baseline;gap:20px;font-size:38px;font-weight:600;white-space:nowrap;line-height:1.05}
+.ferry.r .ftimes{justify-content:flex-end}
+.fbig{font-size:72px;font-weight:480;line-height:1;letter-spacing:-.02em}
+.fbig.soon{color:var(--soonbig)}
+.fsub{font-size:26px;font-weight:550;opacity:.85}
+
+/* the quay: things that can wait */
+#quay{position:absolute;left:118px;right:118px;top:1138px;bottom:18px;display:grid;grid-template-columns:560px 480px 476px 1fr;column-gap:58px;color:var(--qink)}
+.col{min-width:0;min-height:0;overflow:hidden;position:relative}
+#quay .k{color:var(--qdim);margin-bottom:10px;white-space:nowrap}
+.col i{font-style:normal;color:var(--qdim)}
+#quay .k span{letter-spacing:.04em;text-transform:none;font-weight:500;font-size:24px;margin-left:12px;color:var(--qfaint)}
+#quay .quiet{color:var(--qdim);font-size:26px;padding-top:8px;border-top:1.5px solid var(--qrule)}
+.phead{display:flex;align-items:center;gap:20px;margin:-8px 0 8px}
+.pn{font-size:112px;line-height:.9;font-weight:480;color:var(--qfaint)}
+.phead.has .pn{color:var(--amber)}
+.pl{font-size:34px;font-weight:650;line-height:1.08;color:var(--qdim)}
+.phead.has .pl{color:var(--qink)}
+.ps{display:grid;grid-template-columns:136px 1fr;column-gap:14px;padding:6px 0;border-top:1.5px solid var(--qrule)}
+.pk{font-size:25px;font-weight:650;color:var(--qdim);line-height:1.35}
+.ps.flag .pk{color:var(--amber)}
+.pi{font-size:28px;font-weight:600;line-height:1.3}
+.pi i{font-size:22px;font-weight:500;white-space:nowrap}
+.pe{font-size:24px;color:var(--qdim);font-weight:500;line-height:1.3;padding:8px 0;border-top:1.5px solid var(--qrule)}
+.pe.warn{color:var(--amber);font-weight:600}
+.br{display:grid;grid-template-columns:1fr 76px 110px 84px;align-items:center;padding:9px 0;border-top:1.5px solid var(--qrule)}
+.br.bh{border:0;padding:0 0 6px;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:var(--qdim);font-weight:600;text-align:right}
+.bn{font-size:26px;font-weight:650;line-height:1.2}
+.bn i{display:block;font-size:23px;font-weight:500} .bn em{font-style:normal;color:var(--amber);font-weight:650}
+.bv{font-size:60px;font-weight:460;text-align:right;line-height:1}
+.bv.eb{color:var(--teal);display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.bv.flag,.bv.eb.flag{color:var(--amber)}
+.marquee{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.marquee span{font-size:27px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f0a08c}
+.marquee em{font-style:normal;font-size:27px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--qdim)}
+.film{padding:7px 0 9px;border-top:1.5px solid var(--qrule)}
+.ftl{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fn{font-family:var(--serif);font-size:40px;font-weight:480;font-variation-settings:"opsz" 48,"SOFT" 60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{font-size:27px;font-weight:700} .rt.good{color:#f0a08c} .rt.bad{color:var(--qfaint)}
+.fs{font-size:29px;font-weight:550;display:flex;gap:22px;margin-top:1px;white-space:nowrap}
+.fs .so{color:var(--qfaint);font-size:25px} .fs s{font-size:29px}
+.cr{font-size:25px;line-height:1.28;font-weight:500;padding:8px 0 0;margin-top:6px;border-top:1.5px solid var(--qrule)} .cr b{font-weight:650}
+.cr.warn{color:var(--qdim)} .cr .lab{color:#f0a08c;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:22px;margin-right:8px}
+.pick{display:grid;grid-template-columns:218px 1fr;column-gap:14px;padding:5px 0;border-top:1.5px solid var(--qrule)}
+.pd{font-size:27px;font-weight:550;line-height:36px;white-space:nowrap} .pd b{font-weight:700;letter-spacing:.06em}
+.pd i{display:block;font-size:21px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;line-height:26px;color:#f0a08c}
+.pt{min-width:0}
+.p1{display:flex;align-items:baseline;column-gap:12px;flex-wrap:wrap;line-height:36px}
+.p1 svg{flex:none;color:var(--amber);align-self:center}
+.ptt{font-size:30px;font-weight:650}
+.pv{font-size:24px;color:var(--qdim);font-weight:500;white-space:nowrap}
+.p2{display:flex;align-items:baseline;gap:14px;font-size:25px;color:var(--qdim);font-weight:500;line-height:30px}
+.p2 span:first-child{min-width:0}
+.pp{margin-left:auto;color:var(--qink);font-weight:650;white-space:nowrap}
+.tag{font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1b1200;background:var(--amber);border-radius:30px;padding:1px 10px;line-height:26px;white-space:nowrap;align-self:center}
+.pick.hot .ptt{color:var(--amber)}
+/* when a column is too full it is set tighter, step by step, so that nothing is cut off (see fit() in river.js) */
+.col.fit1 .p2 span:first-child,.col.fit1 .pi i,.col.fit1 .bn i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col.fit1 .ptt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.col.fit2 .pv{display:none} .col.fit2 .pick{padding:3px 0} .col.fit2 .ps{padding:3px 0} .col.fit2 .pi{font-size:25px}
+.col.fit3 .p2{display:none} .col.fit3 .pi i{display:none}
+#strip{display:none}
