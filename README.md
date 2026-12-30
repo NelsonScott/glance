@@ -30,7 +30,7 @@ Made with [uv](https://docs.astral.sh/uv/), on the Python named in `feeds-verify
 
 ```bash
 cd feeds-verify
-uv venv --python "$(cat .python-version)" .venv
+uv venv --managed-python --python "$(cat .python-version)" .venv
 uv pip install --python .venv/bin/python -r requirements-lite.txt   # what the service needs
 ```
 
