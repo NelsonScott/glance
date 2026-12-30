@@ -79,7 +79,7 @@
     'Livonia Av', 'New Lots Av', 'East 105 St', 'Canarsie'];
   const stopRe = (s) => new RegExp('(^|[^a-z0-9])' + s.toLowerCase().replace(/[-\s]+/g, '[-\\s]*').replace(/avs?$/, 'av(e|enue|s)?').replace(/st$/, 'st(reet)?').replace(/sq$/, 'sq(uare)?') + '(?![a-z0-9])', 'i');
   function alertTouches(text, station) {
-    const t = String(text || '').replace(/[\w .]*?-bound/gi, ' '), mine = L_STOPS.indexOf(station || 'Bedford Av');   // "Canarsie-bound" is a direction, not a place
+    const t = String(text || '').replace(/(\b\d+\s)?\b[\w.]+(\s(av|avs|st|sq|pkwy))?-bound/gi, ' '), mine = L_STOPS.indexOf(station || 'Bedford Av');   // "Canarsie-bound" is a direction, not a place
     if (mine < 0 || stopRe(L_STOPS[mine]).test(t)) return true;
     const idx = L_STOPS.map((s, i) => (stopRe(s).test(t) ? i : -1)).filter((i) => i >= 0);
     if (!idx.length) return true;                                       // names no station: the whole line
@@ -201,8 +201,8 @@
     if (f) {
       const kinds = { clear: 0, partly: 2, overcast: 3, fog: 45, rain: 63, drizzle: 51, snow: 75, storm: 95 };
       const k = Object.keys(kinds).find((x) => f.includes(x));
-      if (k) code = kinds[k];
-      if (f.includes('dawn')) { phase = 'dawn'; light = 0.5; } else if (f.includes('dusk')) { phase = 'dusk'; light = 0.45; }
+      if (k) code = kinds[k]; else if (/dawn|dusk/.test(f)) code = 1;
+      if (f.includes('dawn')) { phase = 'dawn'; light = 0.42; } else if (f.includes('dusk')) { phase = 'dusk'; light = 0.42; }
       else if (f.includes('night')) { phase = 'night'; light = 0; } else if (f.includes('day')) { phase = 'day'; light = 1; }
     }
     const kind = isSnow(code) ? 'snow' : isRain(code) ? 'rain' : code === 45 || code === 48 ? 'fog' : code === 3 ? 'overcast' : code === 2 ? 'partly' : 'clear';

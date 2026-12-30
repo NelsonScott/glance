@@ -358,3 +358,8 @@ test('cams: the skip list counts only at night', () => {
 test('cams: a skip list that leaves none gives none (the page then shows a plain moon)', () => {
   same(W.cams(CAMS.slice(0, 1), true, ['shibuya']), []);
 });
+
+test('alertTouches: a direction phrase does not swallow the stations named before it', () => {
+  eq(W.alertTouches('In Manhattan, all [L] trains at 1 Av and 3 Av board from the Brooklyn-bound platform', 'Bedford Av'), false);
+  eq(W.alertTouches('All [L] trains at Bedford Av board from the Canarsie-bound platform', 'Bedford Av'), true);
+});
