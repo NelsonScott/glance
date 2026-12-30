@@ -10,6 +10,6 @@ window.RIVER_CONFIG = {
   camRotateMin: 15,        // minutes per camera
   camZoom: 1.18,           // the video is shown a little larger than the disc so the player chrome falls outside it
   camCrop: { "NYC Harbor": { x: 0.4, y: 0.44, zoom: 1.25 } },             // per camera label: { x: 0..1, y: 0..1, zoom } to choose the part of the picture inside the disc
-  fallFps: 10,             // steps a second for falling snow and rain (0: every frame, smoother, and far more work without a graphics card)
+  fallFps: 5,             // steps a second for falling snow and rain (0: every frame, smoother, and far more work without a graphics card)
   shiftPx: 7               // the picture moves by up to this many pixels every few minutes, against burn-in
 };

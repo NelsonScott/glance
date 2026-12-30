@@ -37,11 +37,12 @@
     fit();
   }
   addEventListener('resize', fit); fit();
+  setTimeout(() => stage.classList.add('live'), 3000);                  // the slow glide is for the burn-in shift only, not for the first fit
 
   /* ---------- data: last good value per feed ---------- */
   const FEEDS = ['weather', 'ltrain', 'ferry', 'nitehawk', 'citibike', 'nextevent', 'comedy', 'picks', 'packages'];
   const D = {}; let lastOk = null, fixtureCams = false;
-  async function getJSON(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
+  async function getJSON(u) { const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
   async function fixture(name) {
     const f = await getJSON(`river/fixtures/${encodeURIComponent(name)}.json`);
     return f._base ? Object.assign({}, await fixture(f._base), f, { _base: null }) : f;
@@ -53,9 +54,15 @@
       FEEDS.forEach((k) => { const v = d[k]; if (v && !v.error) D[k] = v; });
       if (d._cams) { fixtureCams = camsKnown = true; camList = d._cams.cams || []; }
       lastOk = +now();
-    } catch (e) { console.warn('refresh failed', e.message); }
+    } catch (e) {
+      console.warn('refresh failed', e.message);
+      // nothing to show yet (the page opened while the feed was away): ask again soon, one retry at a time
+      if (lastOk == null && !retry) retry = setTimeout(() => { retry = 0; refresh(); }, 10000);
+    }
+    stage.classList.remove('boot');                                     // until the first answer the blocks stay empty, not "not available"
     render();
   }
+  let retry = 0; stage.classList.add('boot');
 
   /* ---------- the camera in the disc ---------- */
   let camList = [], camShown = null, camsKnown = false;

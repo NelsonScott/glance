@@ -8,7 +8,7 @@
 @font-face{font-family:"Abril Fatface";src:url("fonts/abril.woff2");font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
-#stage{position:absolute;left:50%;top:50%;width:3072px;height:1728px;margin:-864px 0 0 -1536px;overflow:hidden;transition:transform 30s ease-in-out;
+#stage{position:absolute;left:50%;top:50%;width:3072px;height:1728px;margin:-864px 0 0 -1536px;overflow:hidden;
   font-family:"Instrument Sans","Red Hat Text",sans-serif;color:var(--ink);font-variant-numeric:lining-nums;
   --qink:#e6dccb;--qdim:#a39a8c;--qfaint:#6f695f;--amber:#f2b450;--coral:#ff7a66;--teal:#9fd0c4;--qrule:rgba(230,220,203,.12);
   --serif:"Fraunces",serif;--now:#ff6a55;--now-ink:#1d0703;--soon:#f2b450;--soon-ink:#1b1200;--okchip:rgba(233,223,205,.13)}
@@ -107,6 +107,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070c;cursor:none}
 .fbul{flex:none;width:112px;display:flex;justify-content:center;color:var(--ink)}
 #deps.go .fbul{width:88px}
 #stage.near .dep.fer .k.gen{display:none}
+#stage.live{transition:transform 30s ease-in-out}
+#stage.boot #wx,#stage.boot #mid,#stage.boot #quay,#stage.boot #strip,#stage.boot #ferryL,#stage.boot #ferryR{visibility:hidden}
 .fl{display:flex;gap:34px;align-items:baseline;white-space:nowrap;font-size:34px;font-weight:600}
 .fl i{font-style:normal;color:var(--dim);font-weight:550;margin-right:10px}
 .fl b{font-family:var(--serif);font-size:54px;font-weight:480;letter-spacing:-.01em}
