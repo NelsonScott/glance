@@ -48,9 +48,8 @@ Three layers:
 1. **Feed service** — `feeds-verify/feed_server.py` (Flask, port 8090). Normalizes every
    source into one JSON payload at `/all`; also serves the web app and the rotating-cam
    page (`/citycam`). A startup `_warm()` thread pre-caches the slow scrapers.
-2. **Web frontend** — `feeds-verify/webapp/` (`index.html` + `live.js`). Shell generated in
-   Claude Design; `live.js` fetches `/all` every 60s and renders each tile. Aurora gradient
-   + glass tiles, auto-scales 1920×1080 to any screen.
+2. **Web frontend** — `feeds-verify/webapp/` (`index.html` + `live.js`). `live.js` fetches
+   `/all` every 60s and renders each tile. Aurora gradient + glass tiles, auto-scales 1920×1080 to any screen.
 3. **Electron wrapper** — `electron/` → packaged to `/Applications/Glance.app`.
    Fullscreen, menu-bar tray, `Ctrl+Cmd+D` toggle, `Esc`/`Cmd+W` hide, `Cmd+Q` quit,
    and **auto-popup after 5 min idle** (hides when you return).
